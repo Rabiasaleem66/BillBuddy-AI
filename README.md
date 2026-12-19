@@ -44,6 +44,10 @@ The root [`index.html`](index.html) is an integrated demo that wires the Member 
 |---|---|
 | ![Frontend](docs/11-email-home.png) | ![Analysis](docs/14-email-analyzed.png) |
 
+| Month-over-month comparison | Explanation & saving tips |
+|---|---|
+| ![Comparison results](docs/21-email-compare-results.png) | ![Explanation and tips](docs/22-email-explain.png) |
+
 ## Run it
 
 ### Integrated demo (no setup)
