@@ -2,7 +2,6 @@
 
 BillBuddy AI helps ordinary household users **understand, manage and track their electricity, gas, water and internet bills**. Upload a bill or enter its details and BillBuddy explains every charge in simple English or Urdu, compares it with last month, reminds you about the due date, and gives practical saving tips.
 
-**▶ Live demo:** https://sohaibkhaliq.github.io/BillBuddy-AI/
 **Team frontend (Member 1, Cloud Run):** https://billbuddy-ai-78278035852.asia-east1.run.app
 
 ![BillBuddy AI demo home](docs/01-demo-home.png)
