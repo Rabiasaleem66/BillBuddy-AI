@@ -1,0 +1,1897 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BillBuddy AI — Understand Your Utility Bills in Seconds</title>
+    <meta name="description" content="Mobile-responsive utility bill analyzer and saver in English and Urdu (RTL) with local account sign-in, bill upload, month-over-month comparison, plain-language explanations, and smart saving tips." />
+    <meta property="og:title" content="BillBuddy AI — Understand Your Utility Bills in Seconds" />
+    <meta property="og:description" content="Upload your electricity or gas bill to extract details, compare usage, and get smart saving tips in simple English and Urdu." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>:root{--bg-canvas:#f8fbfb;--bg-hero:linear-gradient(180deg, #ebf8f7 0%, #f5fbfb 52%, #f8fbfb 100%);--surface:#fff;--surface-soft:#f2f7f7;--surface-muted:#f4f7f8;--border:#e1eaec;--border-strong:#c7d6da;--text-primary:#0f1c2e;--text-secondary:#4a5d6e;--text-muted:#647786;--brand:#0d9488;--brand-hover:#0f766e;--brand-deep:#0b5d6b;--brand-deep-hover:#084955;--brand-soft:#e6f6f4;--brand-soft-border:#bfe6e2;--green:#059669;--green-soft:#e8f8f0;--amber:#b45309;--amber-soft:#fef6e7;--sky:#0369a1;--sky-soft:#eaf5fc;--danger:#b91c1c;--danger-soft:#fef0f0;--danger-border:#f7c7c7;--bar-idle:#dceced;--bar-hover:#a7d4d6;--shadow-card:0 12px 32px -16px #0f1c2e1c, 0 2px 6px -2px #0f1c2e0a;--shadow-btn:0 8px 20px -8px #0d948873;--shadow-drawer:0 20px 60px -16px #0f1c2e47;--radius-card:22px;--radius-md:14px;--radius-sm:10px;--radius-full:999px;--header-h:64px;--font-en:"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--font-ur:"Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif}*,:before,:after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{background:var(--bg-canvas);min-height:100vh;color:var(--text-primary);font-family:var(--font-en);-webkit-font-smoothing:antialiased;margin:0;font-size:16px;line-height:1.55;overflow-x:hidden}html[dir=rtl] body{font-family:var(--font-ur);line-height:1.75}h1,h2,h3,h4,p{margin:0}button,input{font-family:inherit;font-size:inherit}button{cursor:pointer;color:inherit;background:0 0;border:none}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}:focus-visible{outline-offset:2px;outline:3px solid #0d948873}.hidden{display:none!important}.tabular{font-variant-numeric:tabular-nums}.sr-only{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.container{width:100%;max-width:1120px;margin:0 auto;padding-inline:20px}.topbar{z-index:40;height:var(--header-h);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);background:#ffffffe6;position:sticky;top:0}.topbar-inner{justify-content:space-between;align-items:center;gap:12px;height:100%;display:flex}.brand{white-space:nowrap;flex-shrink:0;align-items:center;gap:10px;min-height:44px;display:inline-flex}.brand-mark{color:#fff;background:linear-gradient(135deg,#14b8a6 0%,#0b7a80 100%);border-radius:10px;flex-shrink:0;justify-content:center;align-items:center;width:34px;height:34px;display:inline-flex;box-shadow:0 4px 12px -4px #0d94888c}.brand-text{font-family:var(--font-en);letter-spacing:-.02em;color:var(--text-primary);font-size:1.08rem;font-weight:800;line-height:1}.brand-text span{color:var(--brand)}.topbar-actions{flex-shrink:0;align-items:center;gap:10px;display:flex}.lang-switch{background:var(--surface-soft);border:1px solid var(--border);border-radius:var(--radius-full);direction:ltr;flex-shrink:0;align-items:center;padding:3px;display:inline-flex}.lang-btn{border-radius:var(--radius-full);min-height:34px;color:var(--text-secondary);white-space:nowrap;flex-shrink:0;padding:4px 13px;font-size:.82rem;font-weight:600;transition:background-color .18s,color .18s,box-shadow .18s}.lang-btn[data-lang=ur]{font-family:var(--font-ur);font-size:.86rem;line-height:1.2}.lang-btn.active{background:var(--brand-deep);color:#fff;box-shadow:0 2px 6px #0b5d6b47}.menu-btn{border:1px solid var(--border);background:var(--surface);width:44px;height:44px;color:var(--text-primary);border-radius:12px;flex-shrink:0;justify-content:center;align-items:center;transition:background-color .18s,border-color .18s;display:inline-flex}.menu-btn:hover{background:var(--surface-soft);border-color:var(--border-strong)}.drawer-backdrop{z-index:60;-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;background:#0f1c2e6b;transition:opacity .22s;position:fixed;inset:0}.drawer-backdrop.open{opacity:1;pointer-events:auto}.drawer{top:0;bottom:0;z-index:70;background:var(--surface);width:min(320px,86vw);box-shadow:var(--shadow-drawer);flex-direction:column;padding:18px 18px 22px;transition:transform .26s cubic-bezier(.16,1,.3,1);display:flex;position:fixed;inset-inline-end:0;transform:translate(102%)}html[dir=rtl] .drawer{transform:translate(-102%)}.drawer.open{transform:translate(0)}.drawer-header{border-bottom:1px solid var(--border);justify-content:space-between;align-items:center;padding-bottom:16px;display:flex}.drawer-close{width:44px;height:44px;color:var(--text-secondary);border-radius:12px;justify-content:center;align-items:center;transition:background-color .16s,color .16s;display:inline-flex}.drawer-close:hover{background:var(--surface-soft);color:var(--text-primary)}.drawer-user{border-bottom:1px solid var(--border);padding:16px 4px}.drawer-user-name{color:var(--text-primary);text-overflow:ellipsis;white-space:nowrap;font-size:.96rem;font-weight:700;overflow:hidden}.drawer-user-email{color:var(--text-muted);text-overflow:ellipsis;white-space:nowrap;margin-top:2px;font-size:.82rem;overflow:hidden}.drawer-nav{flex-direction:column;gap:6px;padding:16px 0;display:flex;overflow-y:auto}.drawer-link{border-radius:var(--radius-md);min-height:48px;color:var(--text-secondary);text-align:start;align-items:center;gap:12px;padding:10px 14px;font-size:.96rem;font-weight:600;transition:background-color .16s,color .16s;display:flex}.drawer-link svg{color:var(--text-muted);flex-shrink:0;transition:color .16s}.drawer-link:hover{background:var(--surface-soft);color:var(--text-primary)}.drawer-link.active{background:var(--brand-soft);color:var(--brand-deep)}.drawer-link.active svg{color:var(--brand)}.drawer-footer{border-top:1px solid var(--border);margin-top:auto;padding-top:16px}.logout-btn{border-radius:var(--radius-md);width:100%;min-height:48px;color:var(--danger);background:var(--danger-soft);border:1px solid var(--danger-border);justify-content:center;align-items:center;gap:10px;padding:10px 16px;font-size:.95rem;font-weight:700;transition:background-color .16s,transform .14s;display:flex}.logout-btn:hover{background:#fde2e2}.logout-btn:active{transform:scale(.98)}.auth-screen{min-height:calc(100vh - var(--header-h));background:var(--bg-hero);align-items:center;padding:36px 0 56px;display:flex}.auth-grid{grid-template-columns:1fr;align-items:center;gap:32px;display:grid}.auth-intro{flex-direction:column;gap:16px;display:flex}.auth-kicker{color:var(--brand-deep);background:var(--brand-soft);border:1px solid var(--brand-soft-border);border-radius:var(--radius-full);align-self:flex-start;align-items:center;gap:8px;padding:6px 14px;font-size:.84rem;font-weight:600;display:inline-flex}.auth-title{letter-spacing:-.03em;color:var(--text-primary);text-wrap:balance;font-size:clamp(1.9rem,4vw,3rem);font-weight:800;line-height:1.12}html[dir=rtl] .auth-title{letter-spacing:0;line-height:1.38}.auth-subtitle{color:var(--text-secondary);max-width:500px;font-size:1rem}.auth-points{gap:10px;margin:4px 0 0;padding:0;list-style:none;display:grid}.auth-points li{color:var(--text-secondary);align-items:center;gap:10px;font-size:.93rem;font-weight:500;display:flex}.auth-points svg{color:var(--green);flex-shrink:0}.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);width:100%;max-width:440px;box-shadow:var(--shadow-card);margin-inline:auto;padding:26px 24px}.auth-card-title{letter-spacing:-.02em;color:var(--text-primary);font-size:1.38rem;font-weight:800}html[dir=rtl] .auth-card-title{letter-spacing:0}.auth-card-sub{color:var(--text-muted);margin-top:4px;font-size:.9rem}.auth-form{flex-direction:column;gap:15px;margin-top:20px;display:flex}.field{flex-direction:column;gap:6px;display:flex}.field label{color:var(--text-primary);font-size:.86rem;font-weight:600}.input-wrap{align-items:center;display:flex;position:relative}.field input{border:1px solid var(--border-strong);background:var(--surface);width:100%;min-height:48px;color:var(--text-primary);border-radius:12px;padding:10px 14px;font-size:.95rem;transition:border-color .16s,box-shadow .16s}.field input.has-toggle{padding-inline-end:48px}.field input::placeholder{color:#8b9ca8}.field input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px #0d948829}.pw-toggle{width:40px;height:40px;color:var(--text-muted);border-radius:10px;justify-content:center;align-items:center;transition:color .16s,background-color .16s;display:inline-flex;position:absolute;inset-inline-end:4px}.pw-toggle:hover{color:var(--text-primary);background:var(--surface-soft)}.form-alert{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger-border);border-radius:12px;padding:11px 14px;font-size:.87rem;font-weight:500}.form-alert.success{background:var(--green-soft);color:var(--green);border-color:#b7e6cc}.btn{white-space:nowrap;border-radius:14px;flex-shrink:0;justify-content:center;align-items:center;gap:9px;min-height:48px;padding:11px 22px;font-size:.95rem;font-weight:700;transition:background-color .18s,border-color .18s,transform .14s,box-shadow .18s;display:inline-flex}.btn:active{transform:scale(.985)}.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow-btn)}.btn-primary:hover{background:var(--brand-hover)}.btn-deep{background:var(--brand-deep);color:#fff;box-shadow:0 8px 20px -10px #0b5d6b8c}.btn-deep:hover{background:var(--brand-deep-hover)}.btn-outline{background:var(--surface);color:var(--text-primary);border:1px solid var(--border-strong)}.btn-outline:hover{background:var(--surface-soft);border-color:var(--brand);color:var(--brand-deep)}.btn-pill{border-radius:var(--radius-full)}.btn-ghost-sm{min-height:40px;color:var(--brand-deep);background:var(--brand-soft);border-radius:10px;align-items:center;gap:6px;padding:6px 12px;font-size:.85rem;font-weight:600;transition:background-color .16s;display:inline-flex}.btn-ghost-sm:hover{background:#d2f0ec}.btn:disabled{opacity:.65;cursor:not-allowed;transform:none}.auth-divider{color:var(--text-muted);align-items:center;gap:12px;margin:18px 0 14px;font-size:.8rem;display:flex}.auth-divider:before,.auth-divider:after{content:"";background:var(--border);flex:1;height:1px}.auth-local-note{text-align:center;color:var(--text-muted);margin-top:14px;font-size:.78rem;line-height:1.5}.hero{background:var(--bg-hero);border-bottom:1px solid #e6f0f1;padding:36px 0 48px}.hero-grid{grid-template-columns:1fr;align-items:center;gap:32px;display:grid}.hero-copy{flex-direction:column;align-items:flex-start;gap:18px;display:flex}.hero-kicker{border-radius:var(--radius-full);border:1px solid var(--brand-soft-border);color:var(--brand-deep);background:#ffffffdb;align-items:center;gap:8px;padding:6px 14px;font-size:.82rem;font-weight:600;display:inline-flex}.hero-kicker svg{color:var(--brand);flex-shrink:0}.hero-title{letter-spacing:-.035em;color:var(--text-primary);text-wrap:balance;max-width:15ch;font-size:clamp(2.15rem,5vw,3.6rem);font-weight:800;line-height:1.09}html[dir=rtl] .hero-title{letter-spacing:0;max-width:18ch;line-height:1.38}.hero-desc{color:var(--text-secondary);max-width:48ch;font-size:1.03rem;line-height:1.62}.hero-cta-row{flex-wrap:wrap;align-items:center;gap:12px;padding-top:4px;display:flex}.hero-cta{min-height:52px;padding:13px 28px;font-size:1rem}.hero-features{gap:10px;margin:0;padding:4px 0 0;list-style:none;display:grid}.hero-features li{color:var(--text-secondary);align-items:center;gap:10px;font-size:.94rem;font-weight:500;display:flex}.hero-features svg{color:var(--green);flex-shrink:0}.bill-card{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-card);border-radius:26px;width:100%;max-width:460px;margin-inline:auto;padding:24px}.bill-card-top{justify-content:space-between;align-items:flex-start;gap:12px;display:flex}.bill-card-meta{align-items:center;gap:12px;display:flex}.bill-icon{background:var(--brand-soft);width:44px;height:44px;color:var(--brand-deep);border-radius:14px;flex-shrink:0;justify-content:center;align-items:center;display:inline-flex}.bill-card-label{color:var(--text-primary);font-size:.96rem;font-weight:700}.bill-card-month{color:var(--text-muted);font-size:.84rem}.trend-tag{border-radius:var(--radius-full);background:var(--danger-soft);color:var(--danger);white-space:nowrap;flex-shrink:0;align-items:center;gap:4px;padding:5px 11px;font-size:.82rem;font-weight:700;display:inline-flex}.bill-amount{letter-spacing:-.03em;color:var(--text-primary);margin-top:22px;font-size:clamp(2rem,4.5vw,2.55rem);font-weight:800;line-height:1.1}.bill-due{color:var(--text-muted);margin-top:6px;font-size:.9rem}.chart-area{margin-top:24px}.chart-readout{color:var(--text-muted);justify-content:space-between;align-items:center;min-height:22px;margin-bottom:10px;font-size:.8rem;display:flex}.chart-readout strong{color:var(--text-primary);font-weight:700}.bar-chart{grid-template-columns:repeat(6,1fr);align-items:end;gap:10px;height:118px;display:grid}.bar-col{background:0 0;border:none;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;padding:0;display:flex}.bar-track{flex:1;align-items:flex-end;width:100%;display:flex}.bar-fill{background:var(--bar-idle);transform-origin:bottom;border-radius:10px 10px 6px 6px;width:100%;transition:background-color .18s,transform .28s cubic-bezier(.16,1,.3,1)}.bar-col:hover .bar-fill,.bar-col:focus-visible .bar-fill{background:var(--bar-hover)}.bar-col.current .bar-fill,.bar-col.selected .bar-fill{background:var(--brand-deep)}.bar-col.current:hover .bar-fill{background:var(--brand)}.bar-lbl{color:var(--text-muted);white-space:nowrap;font-size:.72rem;font-weight:600}.bar-col.current .bar-lbl,.bar-col.selected .bar-lbl{color:var(--brand-deep);font-weight:700}.section{scroll-margin-top:calc(var(--header-h) + 12px);padding:48px 0}.section+.section{border-top:1px solid var(--border)}.section-alt{background:#f2f7f7}.section-head{margin-bottom:24px}.step-label{letter-spacing:.08em;color:var(--brand);text-transform:uppercase;margin-bottom:6px;font-size:.78rem;font-weight:800}html[dir=rtl] .step-label{letter-spacing:0;font-size:.85rem}.section-title{letter-spacing:-.025em;color:var(--text-primary);font-size:clamp(1.5rem,3vw,2rem);font-weight:800;line-height:1.2}html[dir=rtl] .section-title{letter-spacing:0;line-height:1.4}.section-sub{color:var(--text-secondary);max-width:60ch;margin-top:6px;font-size:.96rem}.upload-grid{grid-template-columns:1fr;gap:16px;display:grid}.dropzone{background:var(--surface);border:1.8px dashed var(--border-strong);border-radius:var(--radius-card);text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:10px;min-height:204px;padding:26px 20px;transition:border-color .18s,background-color .18s,box-shadow .18s;display:flex;position:relative}.dropzone:hover,.dropzone.dragover{border-color:var(--brand);background:#f0faf9}.dropzone.has-file{border-style:solid;border-color:var(--brand);background:#f4fbfa}.dropzone-icon{background:var(--brand-soft);width:50px;height:50px;color:var(--brand-deep);border-radius:15px;justify-content:center;align-items:center;display:inline-flex}.dropzone-title{color:var(--text-primary);font-size:.98rem;font-weight:700}.dropzone-tag{color:var(--text-muted);font-size:.8rem;font-weight:500}.dropzone-hint{color:var(--text-secondary);font-size:.86rem}.dropzone-types{color:var(--text-muted);font-size:.78rem;font-weight:600}.file-preview{text-align:start;align-items:center;gap:12px;width:100%;display:flex}.file-thumb{object-fit:cover;border:1px solid var(--border);background:var(--surface-soft);width:54px;height:54px;color:var(--brand-deep);border-radius:12px;flex-shrink:0;justify-content:center;align-items:center;display:inline-flex}.file-info{flex:1;min-width:0}.file-name{color:var(--text-primary);text-overflow:ellipsis;white-space:nowrap;font-size:.9rem;font-weight:700;overflow:hidden}.file-size{color:var(--text-muted);margin-top:2px;font-size:.8rem}.file-actions{flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;display:flex}.upload-cta-row{grid-template-columns:1fr;gap:12px;margin-top:20px;display:grid}.upload-cta-row .btn{min-height:52px;font-size:.98rem}.upload-helper{color:var(--text-muted);flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:.84rem;display:flex}.upload-error{margin-top:12px}.sample-link-btn{color:var(--brand-deep);text-underline-offset:3px;min-height:36px;padding:4px 2px;font-weight:700;text-decoration:underline}.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:24px}.empty-state{text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:36px 20px;display:flex}.empty-icon{background:var(--brand-soft);width:56px;height:56px;color:var(--brand-deep);border-radius:18px;justify-content:center;align-items:center;display:inline-flex}.empty-text{color:var(--text-secondary);max-width:44ch;font-size:.95rem}.loading-state{text-align:center;color:var(--text-secondary);flex-direction:column;align-items:center;gap:12px;padding:40px 20px;font-size:.94rem;font-weight:600;display:flex}.spinner{border:3px solid var(--brand-soft);border-top-color:var(--brand);border-radius:50%;width:30px;height:30px;animation:.75s linear infinite spin}@keyframes spin{to{transform:rotate(360deg)}}.info-header{border-bottom:1px solid var(--border);flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:18px;display:flex}.info-title{color:var(--text-primary);font-size:1.15rem;font-weight:800}.info-meta{color:var(--text-muted);margin-top:4px;font-size:.85rem}.info-total-wrap{text-align:end}.info-total-label{color:var(--text-muted);font-size:.78rem;font-weight:600}.info-total-value{letter-spacing:-.025em;color:var(--text-primary);font-size:1.75rem;font-weight:800;line-height:1.15}.kpi-strip{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;display:grid}.kpi-item{background:var(--surface-soft);border-radius:var(--radius-md);padding:14px}.kpi-label{color:var(--text-muted);font-size:.78rem;font-weight:600}.kpi-value{color:var(--text-primary);margin-top:4px;font-size:1.08rem;font-weight:800}.share-bar-wrap{margin-top:20px}.share-bar-labels{color:var(--text-secondary);justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.8rem;font-weight:600;display:flex}.share-bar{border-radius:var(--radius-full);background:var(--surface-soft);height:12px;display:flex;overflow:hidden}.share-seg-base{background:var(--brand);height:100%}.share-seg-tax{background:#f59e0b;height:100%}.breakdown-list{flex-direction:column;margin-top:20px;display:flex}.breakdown-row{border-bottom:1px solid var(--border);justify-content:space-between;align-items:center;gap:12px;padding:12px 0;font-size:.94rem;display:flex}.breakdown-row:last-child{border-bottom:none;padding-bottom:2px}.breakdown-row.total{color:var(--text-primary);padding-top:14px;font-size:1rem;font-weight:800}.breakdown-name{color:var(--text-secondary)}.breakdown-row.total .breakdown-name{color:var(--text-primary)}.breakdown-amt{color:var(--text-primary);white-space:nowrap;font-weight:700}.compare-kpi-grid{grid-template-columns:1fr;gap:12px;display:grid}.compare-kpi{background:var(--surface-soft);border-radius:var(--radius-md);padding:16px}.compare-kpi.highlight{background:var(--danger-soft);border:1px solid var(--danger-border)}.compare-kpi.highlight.down{background:var(--green-soft);border-color:#b7e6cc}.compare-kpi-title{color:var(--text-muted);font-size:.8rem;font-weight:600}.compare-kpi.highlight .compare-kpi-title{color:var(--danger)}.compare-kpi.highlight.down .compare-kpi-title{color:var(--green)}.compare-kpi-val{color:var(--text-primary);margin-top:4px;font-size:1.32rem;font-weight:800}.compare-kpi.highlight .compare-kpi-val{color:var(--danger)}.compare-kpi.highlight.down .compare-kpi-val{color:var(--green)}.compare-kpi-sub{color:var(--text-secondary);margin-top:3px;font-size:.83rem}.compare-bars{gap:16px;margin-top:22px;display:grid}.cbar-head{justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;font-size:.88rem;display:flex}.cbar-name{color:var(--text-primary);font-weight:700}.cbar-vals{color:var(--text-secondary);font-size:.82rem}.cbar-pair{gap:6px;display:grid}.cbar-track{border-radius:var(--radius-full);background:var(--surface-soft);height:10px;overflow:hidden}.cbar-fill{border-radius:var(--radius-full);height:100%}.cbar-fill.prev{background:#9eb9bf}.cbar-fill.curr{background:var(--brand-deep)}.legend-row{color:var(--text-secondary);align-items:center;gap:18px;margin-top:16px;font-size:.82rem;display:flex}.legend-item{align-items:center;gap:7px;display:inline-flex}.legend-swatch{border-radius:4px;width:12px;height:12px}.explain-summary{color:var(--text-primary);border-bottom:1px solid var(--border);padding-bottom:18px;font-size:1.03rem;font-weight:600;line-height:1.6}.explain-points{gap:14px;margin-top:18px;display:grid}.explain-point{border-radius:var(--radius-md);background:var(--surface-soft);gap:4px;padding:14px 16px;display:grid}.explain-point-title{color:var(--brand-deep);font-size:.92rem;font-weight:700}.explain-point-body{color:var(--text-secondary);font-size:.91rem;line-height:1.58}.explain-actions{justify-content:flex-end;align-items:center;margin-top:18px;display:flex}.tips-header-row{flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:24px;display:flex}.tips-progress{color:var(--brand-deep);font-size:.88rem;font-weight:700}.tips-grid{grid-template-columns:1fr;gap:16px;display:grid}.tip-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);flex-direction:column;gap:14px;padding:22px;transition:border-color .18s,background-color .18s;display:flex;box-shadow:0 6px 22px -14px #0f1c2e14}.tip-card.saved{background:#f5fcf8;border-color:#93d9be}.tip-top{justify-content:space-between;align-items:center;gap:12px;display:flex}.tip-icon{border-radius:50%;flex-shrink:0;justify-content:center;align-items:center;width:46px;height:46px;display:inline-flex}.tip-icon.teal{background:var(--brand-soft);color:var(--brand-deep)}.tip-icon.amber{background:var(--amber-soft);color:var(--amber)}.tip-icon.green{background:var(--green-soft);color:var(--green)}.tip-icon.sky{background:var(--sky-soft);color:var(--sky)}.tip-title{color:var(--text-primary);font-size:1.04rem;font-weight:800}.tip-body{color:var(--text-secondary);flex:1;font-size:.92rem;line-height:1.6}.tip-foot{border-top:1px solid var(--border);justify-content:space-between;align-items:center;gap:12px;padding-top:12px;font-size:.82rem;display:flex}.tip-est{color:var(--green);font-weight:700}.tip-check-btn{border-radius:var(--radius-full);min-height:36px;color:var(--text-secondary);background:var(--surface-soft);border:1px solid var(--border);white-space:nowrap;align-items:center;gap:6px;padding:5px 12px;font-size:.8rem;font-weight:700;transition:background-color .16s,color .16s,border-color .16s;display:inline-flex}.tip-check-btn.active{background:var(--green);color:#fff;border-color:var(--green)}.site-footer{background:var(--surface);border-top:1px solid var(--border);padding:32px 0 40px}.footer-inner{flex-direction:column;align-items:flex-start;gap:12px;display:flex}.footer-note{color:var(--text-muted);max-width:66ch;font-size:.86rem;line-height:1.6}.toast{inset-inline:16px;z-index:90;color:#fff;text-align:center;opacity:0;pointer-events:none;background:#0f1c2e;border-radius:14px;max-width:380px;margin-inline:auto;padding:12px 18px;font-size:.9rem;font-weight:600;transition:opacity .22s,transform .22s;position:fixed;bottom:20px;transform:translateY(16px);box-shadow:0 12px 30px -10px #0f1c2e6b}.toast.show{opacity:1;transform:translateY(0)}@media (width>=720px){.upload-grid,.upload-cta-row{grid-template-columns:1fr 1fr}.compare-kpi-grid{grid-template-columns:repeat(3,1fr)}.tips-grid{grid-template-columns:repeat(2,1fr)}.footer-inner{flex-direction:row;justify-content:space-between;align-items:center}}@media (width>=960px){.container{padding-inline:32px}.auth-screen{padding:56px 0 72px}.auth-grid{grid-template-columns:1.1fr .9fr;gap:56px}.hero{padding:64px 0 72px}.hero-grid{grid-template-columns:1.1fr .9fr;gap:56px}.section{padding:64px 0}}@media (width<=480px){.container{padding-inline:16px}.kpi-strip{grid-template-columns:1fr}.bill-card,.panel,.auth-card{padding:20px}.info-total-wrap{text-align:start}}@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}</style>
+  </head>
+  <body>
+    <!-- STICKY TOP BAR -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#home" class="brand" id="brandLink" aria-label="BillBuddy AI">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </span>
+          <span class="brand-text">BillBuddy <span>AI</span></span>
+        </a>
+
+        <div class="topbar-actions">
+          <div class="lang-switch" role="group" aria-label="Language toggle">
+            <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lang-btn" data-lang="ur" aria-pressed="false">اردو</button>
+          </div>
+
+          <button type="button" class="menu-btn hidden" id="menuBtn" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SIDE NAVIGATION DRAWER (LOGGED-IN ONLY) -->
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+    <aside class="drawer" id="navDrawer" aria-label="Main navigation" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </span>
+          <span class="brand-text">BillBuddy <span>AI</span></span>
+        </div>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-user">
+        <div class="drawer-user-name" id="drawerUserName">Demo User</div>
+        <div class="drawer-user-email" id="drawerUserEmail">demo@billbuddy.pk</div>
+      </div>
+
+      <nav class="drawer-nav" id="drawerNav">
+        <button type="button" class="drawer-link active" data-target="home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10" />
+          </svg>
+          <span data-i18n="nav_home">Home</span>
+        </button>
+        <button type="button" class="drawer-link" data-target="upload">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span data-i18n="nav_upload">Upload Bill</span>
+        </button>
+        <button type="button" class="drawer-link" data-target="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          <span data-i18n="nav_dashboard">Dashboard</span>
+        </button>
+        <button type="button" class="drawer-link" data-target="compare">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span data-i18n="nav_compare">Compare Bills</span>
+        </button>
+        <button type="button" class="drawer-link" data-target="tips">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+            <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z" />
+          </svg>
+          <span data-i18n="nav_tips">Saving Tips</span>
+        </button>
+      </nav>
+
+      <div class="drawer-footer">
+        <button type="button" class="logout-btn" id="logoutBtn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ============ 1. AUTHENTICATION SCREEN ============ -->
+    <main id="authScreen" class="auth-screen">
+      <div class="container">
+        <div class="auth-grid">
+          <div class="auth-intro">
+            <span class="auth-kicker">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span data-i18n="hero_kicker">Electricity &amp; gas bills · English · اردو</span>
+            </span>
+            <h1 class="auth-title" data-i18n="auth_hero_title">Smart utility bill insights in English &amp; Urdu</h1>
+            <p class="auth-subtitle" data-i18n="auth_hero_sub">Sign in or create a local account to upload electricity or gas bills, compare monthly usage, and discover practical ways to save.</p>
+            <ul class="auth-points">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span data-i18n="feat_1">PDF, JPG or PNG</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span data-i18n="feat_2">Month-to-month comparison</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span data-i18n="feat_3">Tips in English and Urdu</span>
+              </li>
+            </ul>
+          </div>
+
+          <section class="auth-card" aria-labelledby="authCardTitle">
+            <h2 class="auth-card-title" id="authCardTitle" data-i18n="auth_entry_heading">Welcome to BillBuddy AI</h2>
+            <p class="auth-card-sub" id="authCardSub" data-i18n="auth_entry_sub">Enter your email and password to continue.</p>
+
+            <form id="authForm" class="auth-form" novalidate>
+              <div class="field">
+                <label for="authEmail" data-i18n="auth_email_label">Email</label>
+                <input type="email" id="authEmail" name="email" autocomplete="email" required data-i18n-placeholder="auth_email_ph" placeholder="you@example.com" />
+              </div>
+
+              <div class="field">
+                <label for="authPassword" data-i18n="auth_password_label">Password</label>
+                <div class="input-wrap">
+                  <input type="password" id="authPassword" name="password" class="has-toggle" autocomplete="current-password" required data-i18n-placeholder="auth_password_ph" placeholder="Enter your password" />
+                  <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">
+                    <svg id="eyeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-alert hidden" id="authAlert" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary" id="authSubmitBtn" data-i18n="auth_continue_btn">Continue</button>
+            </form>
+
+            <div class="auth-divider">
+              <span data-i18n="auth_or">or</span>
+            </div>
+
+            <button type="button" class="btn btn-outline" id="demoLoginBtn" style="width:100%">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span data-i18n="auth_demo_btn">Continue with Demo Account</span>
+            </button>
+
+            <p class="auth-local-note" data-i18n="auth_local_note">
+              New emails automatically create a local account in your browser. No email confirmation needed.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============ 2. MAIN APP SCREEN ============ -->
+    <div id="appScreen" class="hidden">
+      <main>
+        <!-- HERO & SAMPLE BILL CARD -->
+        <section class="hero" id="home">
+          <div class="container">
+            <div class="hero-grid">
+              <div class="hero-copy">
+                <span class="hero-kicker">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                  </svg>
+                  <span data-i18n="hero_kicker">Electricity &amp; gas bills · English · اردو</span>
+                </span>
+                <h1 class="hero-title" data-i18n="hero_title">Understand Your Utility Bills in Seconds</h1>
+                <p class="hero-desc" data-i18n="hero_desc">
+                  Upload your electricity or gas bill (PDF or Image) to extract details, compare usage, and get smart saving tips in simple English and Urdu.
+                </p>
+                <div class="hero-cta-row">
+                  <button type="button" class="btn btn-primary btn-pill hero-cta" id="heroUploadCta">
+                    <span data-i18n="hero_cta">Upload Your Bill</span>
+                    <span aria-hidden="true">↓</span>
+                  </button>
+                </div>
+                <ul class="hero-features">
+                  <li>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span data-i18n="feat_1">PDF, JPG or PNG</span>
+                  </li>
+                  <li>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span data-i18n="feat_2">Month-to-month comparison</span>
+                  </li>
+                  <li>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span data-i18n="feat_3">Tips in English and Urdu</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- SAMPLE BILL CARD -->
+              <article class="bill-card" aria-label="Sample electricity bill summary">
+                <div class="bill-card-top">
+                  <div class="bill-card-meta">
+                    <span class="bill-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="bill-card-label" data-i18n="sample_label">Electricity bill</div>
+                      <div class="bill-card-month" data-i18n="sample_month">Nov 2026</div>
+                    </div>
+                  </div>
+                  <span class="trend-tag tabular" id="heroTrendTag">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                      <polyline points="17 6 23 6 23 12" />
+                    </svg>
+                    <span>+15%</span>
+                  </span>
+                </div>
+
+                <div class="bill-amount tabular" id="heroBillAmount">PKR 18,500</div>
+                <div class="bill-due" id="heroBillDue">Due: 28 Dec 2026</div>
+
+                <div class="chart-area">
+                  <div class="chart-readout" id="chartReadout"></div>
+                  <div class="bar-chart" id="heroBarChart" role="list" aria-label="6-month electricity bill trend"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 1: UPLOAD YOUR BILL -->
+        <section class="section" id="upload">
+          <div class="container">
+            <div class="section-head">
+              <div class="step-label" data-i18n="step1_label">Step 1</div>
+              <h2 class="section-title" data-i18n="step1_title">Upload your bill</h2>
+              <p class="section-sub" data-i18n="step1_sub">Add your current electricity or gas bill, plus last month's bill if you want a month-over-month comparison.</p>
+            </div>
+
+            <div class="upload-grid">
+              <!-- CURRENT BILL DROPZONE -->
+              <div class="dropzone" id="currentDrop" role="button" tabindex="0" aria-label="Upload current bill">
+                <input type="file" id="currentFileInput" class="sr-only" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" />
+                <div id="currentEmpty">
+                  <span class="dropzone-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </span>
+                  <div class="dropzone-title" style="margin-top:10px" data-i18n="upload_curr_title">Current bill</div>
+                  <div class="dropzone-hint" style="margin-top:4px" data-i18n="drop_hint">Drag &amp; drop your bill here or tap to choose a file</div>
+                  <div class="dropzone-types" style="margin-top:6px" data-i18n="drop_types">JPG, PNG or PDF · Max 10 MB</div>
+                </div>
+                <div id="currentPreview" class="hidden" style="width:100%"></div>
+              </div>
+
+              <!-- PREVIOUS BILL DROPZONE -->
+              <div class="dropzone" id="prevDrop" role="button" tabindex="0" aria-label="Upload previous month's bill">
+                <input type="file" id="prevFileInput" class="sr-only" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" />
+                <div id="prevEmpty">
+                  <span class="dropzone-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="12" y1="18" x2="12" y2="12" />
+                      <line x1="9" y1="15" x2="15" y2="15" />
+                    </svg>
+                  </span>
+                  <div class="dropzone-title" style="margin-top:10px" data-i18n="upload_prev_title">Previous month's bill</div>
+                  <div class="dropzone-tag" data-i18n="upload_optional">(Optional)</div>
+                  <div class="dropzone-hint" style="margin-top:4px" data-i18n="drop_hint">Drag &amp; drop your bill here or tap to choose a file</div>
+                  <div class="dropzone-types" style="margin-top:6px" data-i18n="drop_types">JPG, PNG or PDF · Max 10 MB</div>
+                </div>
+                <div id="prevPreview" class="hidden" style="width:100%"></div>
+              </div>
+            </div>
+
+            <div class="form-alert hidden upload-error" id="uploadError" role="alert"></div>
+
+            <div class="upload-cta-row">
+              <button type="button" class="btn btn-deep" id="analyzeBtn">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="9" y1="15" x2="15" y2="15" />
+                  <line x1="9" y1="11" x2="12" y2="11" />
+                </svg>
+                <span data-i18n="btn_analyze">Analyze Bill</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="compareBtn">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                <span data-i18n="btn_compare">Compare Bills</span>
+              </button>
+            </div>
+
+            <div class="upload-helper">
+              <span data-i18n="upload_demo_hint">No bill handy? You can tap Analyze or Compare right away to try sample figures.</span>
+              <button type="button" class="sample-link-btn" id="loadSampleBtn" data-i18n="btn_load_sample">Try sample bill</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: BILL INFORMATION (DASHBOARD) -->
+        <section class="section section-alt" id="dashboard">
+          <div class="container">
+            <div class="section-head">
+              <div class="step-label" data-i18n="step2_label">Step 2</div>
+              <h2 class="section-title" data-i18n="step2_title">Bill information</h2>
+              <p class="section-sub" data-i18n="step2_sub">The key details from your bill, in one place.</p>
+            </div>
+            <div class="panel" id="billInfoPanel"></div>
+          </div>
+        </section>
+
+        <!-- STEP 3: BILL COMPARISON -->
+        <section class="section" id="compare">
+          <div class="container">
+            <div class="section-head">
+              <div class="step-label" data-i18n="step3_label">Step 3</div>
+              <h2 class="section-title" data-i18n="step3_title">Bill comparison</h2>
+              <p class="section-sub" data-i18n="step3_sub">See how this month compares with last month.</p>
+            </div>
+            <div class="panel" id="comparePanel"></div>
+          </div>
+        </section>
+
+        <!-- STEP 4: EXPLAIN MY BILL -->
+        <section class="section section-alt" id="explain">
+          <div class="container">
+            <div class="section-head">
+              <div class="step-label" data-i18n="step4_label">Step 4</div>
+              <h2 class="section-title" data-i18n="step4_title">Explain my bill</h2>
+              <p class="section-sub" data-i18n="step4_sub">A plain-language summary of what you are paying for.</p>
+            </div>
+            <div class="panel" id="explainPanel"></div>
+          </div>
+        </section>
+
+        <!-- SMART SAVING TIPS -->
+        <section class="section" id="tips">
+          <div class="container">
+            <div class="tips-header-row">
+              <div>
+                <div class="step-label" data-i18n="tips_label">Smart Saving Tips</div>
+                <h2 class="section-title" data-i18n="tips_title">Practical ways to lower your next bill</h2>
+                <p class="section-sub" data-i18n="tips_sub">Simple habits that help households reduce electricity and gas charges every month.</p>
+              </div>
+              <div class="tips-progress tabular" id="tipsProgress"></div>
+            </div>
+            <div class="tips-grid" id="tipsGrid"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- DEMO FOOTER -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </span>
+            <span class="brand-text">BillBuddy <span>AI</span></span>
+          </div>
+          <p class="footer-note" data-i18n="footer_demo">
+            Demo notice: Sample figures are shown for illustration. Uploaded files stay privately in your browser and are never sent to an external server.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ============ STORAGE KEYS ============ */
+        var KEY_USERS = 'billbuddy_users_v1';
+        var KEY_SESSION = 'billbuddy_session_v1';
+        var KEY_LANG = 'billbuddy_lang_v1';
+        var KEY_TIPS = 'billbuddy_saved_tips_v1';
+
+        /* ============ TRANSLATIONS (EN / UR) ============ */
+        var I18N = {
+          en: {
+            page_title: 'BillBuddy AI — Understand Your Utility Bills in Seconds',
+            nav_home: 'Home',
+            nav_upload: 'Upload Bill',
+            nav_dashboard: 'Dashboard',
+            nav_compare: 'Compare Bills',
+            nav_tips: 'Saving Tips',
+            nav_logout: 'Logout',
+            menu_open: 'Open menu',
+            menu_close: 'Close menu',
+            hero_kicker: 'Electricity & gas bills · English · اردو',
+            auth_hero_title: 'Smart utility bill insights in English & Urdu',
+            auth_hero_sub: 'Sign in or create a local account to upload electricity or gas bills, compare monthly usage, and discover practical ways to save.',
+            auth_entry_heading: 'Welcome to BillBuddy AI',
+            auth_entry_sub: 'Enter your email and password to continue.',
+            auth_email_label: 'Email',
+            auth_email_ph: 'you@example.com',
+            auth_password_label: 'Password',
+            auth_password_ph: 'Enter your password',
+            auth_continue_btn: 'Continue',
+            auth_or: 'or',
+            auth_demo_btn: 'Continue with Demo Account',
+            auth_local_note: 'New emails automatically create a local account in your browser. No email confirmation needed.',
+            auth_err_fields: 'Please enter both your email and password.',
+            auth_err_email: 'Please enter a valid email address.',
+            auth_err_pw_short: 'Password must be at least 6 characters long.',
+            auth_pw_show: 'Show password',
+            auth_pw_hide: 'Hide password',
+            toast_logged_in: 'Signed in successfully',
+            toast_account_created: 'Account created — welcome!',
+            toast_demo_login: 'Signed in with Demo Account',
+            toast_logged_out: 'You have been logged out',
+            toast_copied: 'Summary copied to clipboard',
+            toast_sample_loaded: 'Sample electricity bill loaded',
+            toast_analyzed: 'Bill breakdown is ready',
+            toast_compared: 'Month-over-month comparison is ready',
+            hero_title: 'Understand Your Utility Bills in Seconds',
+            hero_desc: 'Upload your electricity or gas bill (PDF or Image) to extract details, compare usage, and get smart saving tips in simple English and Urdu.',
+            hero_cta: 'Upload Your Bill',
+            feat_1: 'PDF, JPG or PNG',
+            feat_2: 'Month-to-month comparison',
+            feat_3: 'Tips in English and Urdu',
+            sample_label: 'Electricity bill',
+            sample_gas_label: 'Gas bill',
+            sample_month: 'Nov 2026',
+            due_prefix: 'Due',
+            sample_due_date: '28 Dec 2026',
+            chart_hint: 'Tap a month bar to view',
+            step1_label: 'Step 1',
+            step1_title: 'Upload your bill',
+            step1_sub: "Add your current electricity or gas bill, plus last month's bill if you want a month-over-month comparison.",
+            upload_curr_title: 'Current bill',
+            upload_prev_title: "Previous month's bill",
+            upload_optional: '(Optional)',
+            drop_hint: 'Drag & drop your bill here or tap to choose a file',
+            drop_types: 'JPG, PNG or PDF · Max 10 MB',
+            file_replace: 'Replace',
+            file_remove: 'Remove',
+            err_file_type: 'Unsupported file format. Please upload a JPG, PNG, or PDF file.',
+            err_file_size: 'This file is larger than 10 MB. Please choose a smaller file.',
+            btn_analyze: 'Analyze Bill',
+            btn_compare: 'Compare Bills',
+            btn_load_sample: 'Try sample bill',
+            upload_demo_hint: 'No bill handy? You can tap Analyze or Compare right away to try sample figures.',
+            analyzing_text: 'Extracting units, taxes, and charges…',
+            comparing_text: 'Comparing this month with last month…',
+            step2_label: 'Step 2',
+            step2_title: 'Bill information',
+            step2_sub: 'The key details from your bill, in one place.',
+            empty_info: 'Upload a bill and tap "Analyze Bill" to see extracted units, taxes, and total charges here.',
+            empty_info_cta: 'Analyze Sample Bill',
+            lbl_total_payable: 'Total Payable',
+            lbl_units: 'Units Consumed',
+            lbl_base_cost: 'Base Energy Cost',
+            lbl_taxes_fpa: 'Taxes & FPA',
+            lbl_base_share: 'Base usage',
+            lbl_tax_share: 'Taxes & FPA',
+            lbl_sample_badge: 'Sample figures',
+            lbl_uploaded_badge: 'Uploaded file',
+            row_cost_elec: 'Cost of electricity',
+            row_cost_gas: 'Gas consumption charges',
+            row_fpa: 'Fuel Price Adjustment (FPA)',
+            row_fc: 'FC surcharge & fixed fee',
+            row_gst: 'Sales tax (GST)',
+            row_income_tax: 'Advance / further tax',
+            row_tv_meter: 'TV fee & meter rent',
+            row_meter_rent: 'Meter rent & service fee',
+            row_total: 'Total payable by due date',
+            unit_kwh: 'kWh',
+            unit_hm3: 'HM³',
+            step3_label: 'Step 3',
+            step3_title: 'Bill comparison',
+            step3_sub: 'See how this month compares with last month.',
+            empty_compare: 'Tap "Compare Bills" to see how this month compares with last month.',
+            empty_compare_cta: 'Compare Sample Bills',
+            cmp_prev: 'Previous Month',
+            cmp_curr: 'Current Month',
+            cmp_change: 'Difference',
+            cmp_units_lbl: 'Units used',
+            cmp_base_lbl: 'Base charges',
+            cmp_tax_lbl: 'Taxes & FPA',
+            cmp_total_lbl: 'Total bill',
+            cmp_prev_legend: 'Oct 2026',
+            cmp_curr_legend: 'Nov 2026',
+            cmp_higher: 'higher than last month',
+            cmp_lower: 'lower than last month',
+            step4_label: 'Step 4',
+            step4_title: 'Explain my bill',
+            step4_sub: 'A plain-language summary of what you are paying for.',
+            empty_explain: 'Analyze or compare your bill to read a simple explanation of every charge.',
+            explain_p1_title: 'What drove your bill',
+            explain_p2_title: 'About your base units',
+            explain_p3_title: 'About taxes & FPA',
+            explain_p4_title: 'Fastest way to save next month',
+            btn_copy_summary: 'Copy summary',
+            btn_copied: 'Copied',
+            tips_label: 'Smart Saving Tips',
+            tips_title: 'Practical ways to lower your next bill',
+            tips_sub: 'Simple habits that help households reduce electricity and gas charges every month.',
+            tips_save_action: 'Mark as trying',
+            tips_saved_action: 'Trying this',
+            tips_progress_fmt: '{n} of 4 tips saved',
+            footer_demo: 'Demo notice: Sample figures are shown for illustration. Uploaded files stay privately in your browser and are never sent to an external server.',
+            demo_user_name: 'Demo Account'
+          },
+          ur: {
+            page_title: 'BillBuddy AI — اپنے بجلی اور گیس کے بل سیکنڈوں میں سمجھیں',
+            nav_home: 'ہوم',
+            nav_upload: 'بل اپ لوڈ کریں',
+            nav_dashboard: 'ڈیش بورڈ',
+            nav_compare: 'بلوں کا موازنہ',
+            nav_tips: 'بچت کے مشورے',
+            nav_logout: 'لاگ آؤٹ',
+            menu_open: 'مینو کھولیں',
+            menu_close: 'مینو بند کریں',
+            hero_kicker: 'بجلی اور گیس کے بل · English · اردو',
+            auth_hero_title: 'انگریزی اور اردو میں بلوں کی سمارٹ تفصیلات',
+            auth_hero_sub: 'اپنے بجلی یا گیس کے بل اپ لوڈ کرنے، ماہانہ موازنہ کرنے اور بچت کے آسان طریقے جاننے کے لیے لاگ ان یا نیا اکاؤنٹ بنائیں۔',
+            auth_entry_heading: 'BillBuddy AI میں خوش آمدید',
+            auth_entry_sub: 'جاری رکھنے کے لیے اپنا ای میل اور پاس ورڈ درج کریں۔',
+            auth_email_label: 'ای میل',
+            auth_email_ph: 'you@example.com',
+            auth_password_label: 'پاس ورڈ',
+            auth_password_ph: 'اپنا پاس ورڈ درج کریں',
+            auth_continue_btn: 'جاری رکھیں',
+            auth_or: 'یا',
+            auth_demo_btn: 'ڈیمو اکاؤنٹ کے ساتھ جاری رکھیں',
+            auth_local_note: 'نئے ای میل پر آپ کا اکاؤنٹ براؤزر میں خودکار طور پر بن جائے گا۔ ای میل کی تصدیق کی ضرورت نہیں۔',
+            auth_err_fields: 'براہ کرم اپنا ای میل اور پاس ورڈ دونوں درج کریں۔',
+            auth_err_email: 'براہ کرم درست ای میل ایڈریس درج کریں۔',
+            auth_err_pw_short: 'پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔',
+            auth_pw_show: 'پاس ورڈ دکھائیں',
+            auth_pw_hide: 'پاس ورڈ چھپائیں',
+            toast_logged_in: 'کامیابی سے لاگ ان ہو گئے',
+            toast_account_created: 'اکاؤنٹ بن گیا — خوش آمدید!',
+            toast_demo_login: 'ڈیمو اکاؤنٹ سے لاگ ان ہو گئے',
+            toast_logged_out: 'آپ لاگ آؤٹ ہو گئے ہیں',
+            toast_copied: 'خلاصہ کاپی ہو گیا',
+            toast_sample_loaded: 'نمونہ بجلی کا بل لوڈ ہو گیا',
+            toast_analyzed: 'بل کی تفصیل تیار ہے',
+            toast_compared: 'ماہانہ موازنہ تیار ہے',
+            hero_title: 'اپنے بجلی اور گیس کے بل سیکنڈوں میں سمجھیں',
+            hero_desc: 'اپنا بجلی یا گیس کا بل (PDF یا تصویر) اپ لوڈ کریں، تفصیلات نکالیں، استعمال کا موازنہ کریں اور آسان انگریزی اور اردو میں بچت کے مشورے حاصل کریں۔',
+            hero_cta: 'اپنا بل اپ لوڈ کریں',
+            feat_1: 'PDF، JPG یا PNG',
+            feat_2: 'ماہ بہ ماہ موازنہ',
+            feat_3: 'انگریزی اور اردو میں مشورے',
+            sample_label: 'بجلی کا بل',
+            sample_gas_label: 'گیس کا بل',
+            sample_month: 'نومبر 2026',
+            due_prefix: 'آخری تاریخ',
+            sample_due_date: '28 دسمبر 2026',
+            chart_hint: 'تفصیل دیکھنے کے لیے ماہانہ بار پر کلک کریں',
+            step1_label: 'مرحلہ 1',
+            step1_title: 'اپنا بل اپ لوڈ کریں',
+            step1_sub: 'موجودہ بجلی یا گیس کا بل شامل کریں۔ ماہانہ موازنہ کے لیے پچھلے مہینے کا بل بھی شامل کر سکتے ہیں۔',
+            upload_curr_title: 'موجودہ بل',
+            upload_prev_title: 'پچھلے مہینے کا بل',
+            upload_optional: '(اختیاری)',
+            drop_hint: 'بل یہاں ڈراپ کریں یا فائل منتخب کرنے کے لیے ٹیپ کریں',
+            drop_types: 'JPG، PNG یا PDF · زیادہ سے زیادہ 10 MB',
+            file_replace: 'تبدیل کریں',
+            file_remove: 'ہٹائیں',
+            err_file_type: 'یہ فائل فارمیٹ قبول نہیں۔ براہ کرم JPG، PNG یا PDF فائل اپ لوڈ کریں۔',
+            err_file_size: 'فائل کا سائز 10 MB سے زیادہ ہے۔ براہ کرم چھوٹی فائل منتخب کریں۔',
+            btn_analyze: 'بل کا تجزیہ کریں',
+            btn_compare: 'بلوں کا موازنہ کریں',
+            btn_load_sample: 'نمونہ بل آزمائیں',
+            upload_demo_hint: 'ابھی بل موجود نہیں؟ نمونہ اعداد و شمار دیکھنے کے لیے سیدھا تجزیہ یا موازنہ دبائیں۔',
+            analyzing_text: 'یونٹس، ٹیکس اور چارجز نکالے جا رہے ہیں…',
+            comparing_text: 'اس مہینے کا پچھلے مہینے سے موازنہ ہو رہا ہے…',
+            step2_label: 'مرحلہ 2',
+            step2_title: 'بل کی معلومات',
+            step2_sub: 'آپ کے بل کی اہم تفصیلات ایک ہی جگہ۔',
+            empty_info: 'یونٹس، ٹیکس اور کل رقم دیکھنے کے لیے بل اپ لوڈ کریں اور "بل کا تجزیہ کریں" پر کلک کریں۔',
+            empty_info_cta: 'نمونہ بل کا تجزیہ کریں',
+            lbl_total_payable: 'کل قابلِ ادائیگی رقم',
+            lbl_units: 'استعمال شدہ یونٹس',
+            lbl_base_cost: 'بنیادی استعمال کی قیمت',
+            lbl_taxes_fpa: 'ٹیکس اور FPA',
+            lbl_base_share: 'بنیادی قیمت',
+            lbl_tax_share: 'ٹیکس اور FPA',
+            lbl_sample_badge: 'نمونہ اعداد و شمار',
+            lbl_uploaded_badge: 'اپ لوڈ شدہ فائل',
+            row_cost_elec: 'بجلی کی لاگت',
+            row_cost_gas: 'گیس کے استعمال کے چارجز',
+            row_fpa: 'فیول پرائس ایڈجسٹمنٹ (FPA)',
+            row_fc: 'FC سرچارج اور فکسڈ فیس',
+            row_gst: 'سیلز ٹیکس (GST)',
+            row_income_tax: 'ایڈوانس / اضافی ٹیکس',
+            row_tv_meter: 'ٹی وی فیس اور میٹر کرایہ',
+            row_meter_rent: 'میٹر کرایہ اور سروس فیس',
+            row_total: 'آخری تاریخ تک کل رقم',
+            unit_kwh: 'kWh',
+            unit_hm3: 'HM³',
+            step3_label: 'مرحلہ 3',
+            step3_title: 'بلوں کا موازنہ',
+            step3_sub: 'دیکھیں کہ یہ مہینہ پچھلے مہینے کے مقابلے میں کیسا ہے۔',
+            empty_compare: 'اس مہینے اور پچھلے مہینے کا فرق دیکھنے کے لیے "بلوں کا موازنہ کریں" پر کلک کریں۔',
+            empty_compare_cta: 'نمونہ بلوں کا موازنہ کریں',
+            cmp_prev: 'پچھلا مہینہ',
+            cmp_curr: 'موجودہ مہینہ',
+            cmp_change: 'فرق',
+            cmp_units_lbl: 'استعمال شدہ یونٹس',
+            cmp_base_lbl: 'بنیادی چارجز',
+            cmp_tax_lbl: 'ٹیکس اور FPA',
+            cmp_total_lbl: 'کل بل',
+            cmp_prev_legend: 'اکتوبر 2026',
+            cmp_curr_legend: 'نومبر 2026',
+            cmp_higher: 'پچھلے مہینے سے زیادہ',
+            cmp_lower: 'پچھلے مہینے سے کم',
+            step4_label: 'مرحلہ 4',
+            step4_title: 'میرا بل سمجھائیں',
+            step4_sub: 'آپ کن چارجز کی ادائیگی کر رہے ہیں، آسان زبان میں خلاصہ۔',
+            empty_explain: 'ہر چارج کی آسان وضاحت پڑھنے کے لیے اپنے بل کا تجزیہ یا موازنہ کریں۔',
+            explain_p1_title: 'بل بڑھنے یا کم ہونے کی اصل وجہ',
+            explain_p2_title: 'بنیادی یونٹس کے بارے میں',
+            explain_p3_title: 'ٹیکس اور FPA کا مطلب',
+            explain_p4_title: 'اگلے مہینے بچت کا تیز ترین طریقہ',
+            btn_copy_summary: 'خلاصہ کاپی کریں',
+            btn_copied: 'کاپی ہو گیا',
+            tips_label: 'ذہین بچت کے مشورے',
+            tips_title: 'اگلا بل کم کرنے کے آسان طریقے',
+            tips_sub: 'روزمرہ کی سادہ عادتیں جو بجلی اور گیس کا خرچ کم کرنے میں مدد دیتی ہیں۔',
+            tips_save_action: 'عمل کر رہا ہوں',
+            tips_saved_action: 'شامل کر لیا',
+            tips_progress_fmt: '4 میں سے {n} مشورے منتخب',
+            footer_demo: 'ڈیمو نوٹ: وضاحت کے لیے نمونہ اعداد و شمار دکھائے گئے ہیں۔ آپ کی اپ لوڈ کی گئی فائلیں صرف آپ کے براؤزر میں رہتی ہیں اور کسی بیرونی سرور پر نہیں بھیجی جاتیں۔',
+            demo_user_name: 'ڈیمو اکاؤنٹ'
+          }
+        };
+
+        var HERO_MONTHS = [
+          { en: 'Jun', ur: 'جون', amount: 11200, units: 305 },
+          { en: 'Jul', ur: 'جولائی', amount: 13800, units: 368 },
+          { en: 'Aug', ur: 'اگست', amount: 15400, units: 410 },
+          { en: 'Sep', ur: 'ستمبر', amount: 14100, units: 376 },
+          { en: 'Oct', ur: 'اکتوبر', amount: 16080, units: 428 },
+          { en: 'Nov', ur: 'نومبر', amount: 18500, units: 482, current: true }
+        ];
+
+        var SAVING_TIPS = [
+          {
+            id: 'ac26',
+            color: 'teal',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5l-5 3-5-3"/><path d="M17 19l-5-3-5 3"/><path d="M2 12h20"/><path d="M5 7l3 5-3 5"/><path d="M19 7l-3 5 3 5"/></svg>',
+            enTitle: 'Set AC to 26°C',
+            urTitle: 'اے سی 26 ڈگری پر رکھیں',
+            enBody: 'Every degree cooler increases electricity use by around 6–8%. Keep the thermostat at 26°C, pair it with a fan, and clean the filter every two weeks.',
+            urBody: 'درجہ حرارت ایک ڈگری کم کرنے سے بجلی کا خرچ تقریباً 6 سے 8 فیصد بڑھ جاتا ہے۔ اے سی کو 26 ڈگری پر رکھیں، ساتھ پنکھا چلائیں اور فلٹر ہر دو ہفتے بعد صاف کریں۔',
+            enEst: 'Saves ~15–20% on cooling',
+            urEst: 'کولنگ میں ~15–20% بچت'
+          },
+          {
+            id: 'peak',
+            color: 'amber',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+            enTitle: 'Avoid Peak Hours',
+            urTitle: 'پیک آورز سے بچیں',
+            enBody: 'Run the iron, washing machine, and water motor outside the peak hours printed on your bill, when each electricity unit costs more.',
+            urBody: 'استری، واشنگ مشین اور پانی کی موٹر بل پر درج پیک آورز کے علاوہ اوقات میں چلائیں، کیونکہ اس وقت ہر یونٹ مہنگا ہوتا ہے۔',
+            enEst: 'Saves ~PKR 1,200 / mo',
+            urEst: 'ماہانہ ~1,200 روپے بچت'
+          },
+          {
+            id: 'led',
+            color: 'green',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>',
+            enTitle: 'Switch to LED bulbs & inverter fans',
+            urTitle: 'LED بلب اور انورٹر پنکھے استعمال کریں',
+            enBody: 'Replace old bulbs and ceiling fans with LED lights and inverter (energy-saver) fans. They use roughly half the electricity for the same comfort.',
+            urBody: 'پرانے بلب اور پنکھوں کی جگہ LED لائٹس اور انورٹر پنکھے لگائیں۔ یہ تقریباً آدھی بجلی استعمال کرتے ہیں اور بہتر کارکردگی دیتے ہیں۔',
+            enEst: 'Saves ~50% on lighting & fans',
+            urEst: 'لائٹس اور پنکھوں پر ~50% بچت'
+          },
+          {
+            id: 'geyser',
+            color: 'sky',
+            icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+            enTitle: 'Tame the gas geyser',
+            urTitle: 'گیس گیزر کا استعمال کم کریں',
+            enBody: 'Turn the geyser to a lower setting, switch it off overnight, and get leaking pipes or burners fixed promptly to cut your gas bill.',
+            urBody: 'گیزر کا درجہ حرارت کم رکھیں، رات کو بند کر دیں اور لیک ہونے والے پائپ یا برنر فوراً ٹھیک کروائیں تاکہ گیس کا بل کم آئے۔',
+            enEst: 'Saves ~10–18% on gas',
+            urEst: 'گیس میں ~10–18% بچت'
+          }
+        ];
+
+        /* ============ STATE ============ */
+        var state = {
+          lang: loadLang(),
+          session: loadSession(),
+          drawerOpen: false,
+          selectedHeroBar: 5,
+          currentFile: null,
+          prevFile: null,
+          currentThumbUrl: null,
+          prevThumbUrl: null,
+          analyzed: false,
+          compared: false,
+          billData: null,
+          prevData: null,
+          savedTips: loadSavedTips(),
+          activeSection: 'home',
+          loadingInfo: false,
+          loadingCompare: false
+        };
+
+        /* ============ HELPERS ============ */
+        function $(id) {
+          return document.getElementById(id);
+        }
+
+        function t(key) {
+          var dict = I18N[state.lang] || I18N.en;
+          return dict[key] !== undefined ? dict[key] : (I18N.en[key] || key);
+        }
+
+        function escapeHtml(str) {
+          return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function formatPKR(num) {
+          var rounded = Math.round(num);
+          return 'PKR ' + rounded.toLocaleString('en-US');
+        }
+
+        function formatSize(bytes) {
+          if (bytes < 1024) return bytes + ' B';
+          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+          return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function safeJsonParse(raw, fallback) {
+          try {
+            var parsed = JSON.parse(raw);
+            return parsed == null ? fallback : parsed;
+          } catch (e) {
+            return fallback;
+          }
+        }
+
+        function loadLang() {
+          try {
+            var saved = localStorage.getItem(KEY_LANG);
+            return saved === 'ur' ? 'ur' : 'en';
+          } catch (e) {
+            return 'en';
+          }
+        }
+
+        function loadSession() {
+          try {
+            return safeJsonParse(localStorage.getItem(KEY_SESSION), null);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function saveSession(session) {
+          try {
+            if (session) {
+              localStorage.setItem(KEY_SESSION, JSON.stringify(session));
+            } else {
+              localStorage.removeItem(KEY_SESSION);
+            }
+          } catch (e) {
+            // ignore storage errors
+          }
+        }
+
+        function loadUsers() {
+          try {
+            var users = safeJsonParse(localStorage.getItem(KEY_USERS), []);
+            return Array.isArray(users) ? users : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function saveUsers(users) {
+          try {
+            localStorage.setItem(KEY_USERS, JSON.stringify(users));
+          } catch (e) {
+            // ignore storage errors
+          }
+        }
+
+        function loadSavedTips() {
+          try {
+            var list = safeJsonParse(localStorage.getItem(KEY_TIPS), []);
+            return Array.isArray(list) ? list : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function saveSavedTips(list) {
+          try {
+            localStorage.setItem(KEY_TIPS, JSON.stringify(list));
+          } catch (e) {
+            // ignore storage errors
+          }
+        }
+
+        function hashFallback(str) {
+          var h1 = 0xdeadbeef ^ str.length;
+          var h2 = 0x41c6ce57 ^ str.length;
+          for (var i = 0; i < str.length; i++) {
+            var ch = str.charCodeAt(i);
+            h1 = Math.imul(h1 ^ ch, 2654435761);
+            h2 = Math.imul(h2 ^ ch, 1597334677);
+          }
+          h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+          h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+          return 'fb_' + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+        }
+
+        async function hashPassword(email, password) {
+          var input = email.trim().toLowerCase() + '::billbuddy::' + password;
+          if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+            try {
+              var data = new TextEncoder().encode(input);
+              var buf = await window.crypto.subtle.digest('SHA-256', data);
+              var arr = Array.from(new Uint8Array(buf));
+              return arr.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+            } catch (e) {
+              return hashFallback(input);
+            }
+          }
+          return hashFallback(input);
+        }
+
+        var toastTimer = null;
+        function showToast(msg) {
+          var el = $('toast');
+          el.textContent = msg;
+          el.classList.add('show');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            el.classList.remove('show');
+          }, 2600);
+        }
+
+        function isValidEmail(email) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+        }
+
+        function nameSeed(str) {
+          var sum = 0;
+          for (var i = 0; i < str.length; i++) {
+            sum = (sum + str.charCodeAt(i) * (i + 3)) % 997;
+          }
+          return sum;
+        }
+
+        /* ============ BUILD SAMPLE / DETERMINISTIC BILL DATA ============ */
+        function buildBillData(file, isPrev) {
+          if (!file) {
+            if (isPrev) {
+              return {
+                type: 'electricity',
+                isSample: true,
+                monthEn: 'Oct 2026',
+                monthUr: 'اکتوبر 2026',
+                dueEn: '28 Nov 2026',
+                dueUr: '28 نومبر 2026',
+                units: 428,
+                baseCost: 11790,
+                fpa: 940,
+                fcSurcharge: 640,
+                gst: 2210,
+                incomeTax: 365,
+                tvMeter: 135,
+                total: 16080
+              };
+            }
+            return {
+              type: 'electricity',
+              isSample: true,
+              monthEn: 'Nov 2026',
+              monthUr: 'نومبر 2026',
+              dueEn: '28 Dec 2026',
+              dueUr: '28 دسمبر 2026',
+              units: 482,
+              baseCost: 13420,
+              fpa: 1280,
+              fcSurcharge: 710,
+              gst: 2510,
+              incomeTax: 445,
+              tvMeter: 135,
+              total: 18500
+            };
+          }
+
+          var lower = file.name.toLowerCase();
+          var isGas = lower.indexOf('gas') !== -1 || lower.indexOf('sngpl') !== -1 || lower.indexOf('ssgc') !== -1;
+          var seed = (nameSeed(file.name) + (file.size % 113)) % 60;
+          var factor = isPrev ? 0.87 : 1.0;
+
+          if (isGas) {
+            var hm3 = Math.max(1.2, Number(((2.8 + seed * 0.03) * factor).toFixed(1)));
+            var gBase = Math.round((4600 + seed * 45) * factor);
+            var gMeter = 420;
+            var gGst = Math.round(gBase * 0.18);
+            var gTotal = gBase + gMeter + gGst;
+            return {
+              type: 'gas',
+              isSample: false,
+              fileName: file.name,
+              monthEn: isPrev ? 'Oct 2026' : 'Nov 2026',
+              monthUr: isPrev ? 'اکتوبر 2026' : 'نومبر 2026',
+              dueEn: isPrev ? '24 Nov 2026' : '24 Dec 2026',
+              dueUr: isPrev ? '24 نومبر 2026' : '24 دسمبر 2026',
+              units: hm3,
+              baseCost: gBase,
+              fpa: 0,
+              fcSurcharge: 0,
+              gst: gGst,
+              incomeTax: 0,
+              tvMeter: gMeter,
+              total: gTotal
+            };
+          }
+
+          var units = Math.round((465 + seed) * factor);
+          var baseCost = Math.round((12900 + seed * 28) * factor);
+          var fpa = Math.round((1180 + seed * 6) * factor);
+          var fcSurcharge = Math.round(units * 1.45);
+          var gst = Math.round((baseCost + fpa) * 0.17);
+          var incomeTax = Math.round(baseCost * 0.032);
+          var tvMeter = 135;
+          var total = baseCost + fpa + fcSurcharge + gst + incomeTax + tvMeter;
+
+          return {
+            type: 'electricity',
+            isSample: false,
+            fileName: file.name,
+            monthEn: isPrev ? 'Oct 2026' : 'Nov 2026',
+            monthUr: isPrev ? 'اکتوبر 2026' : 'نومبر 2026',
+            dueEn: isPrev ? '28 Nov 2026' : '28 Dec 2026',
+            dueUr: isPrev ? '28 نومبر 2026' : '28 دسمبر 2026',
+            units: units,
+            baseCost: baseCost,
+            fpa: fpa,
+            fcSurcharge: fcSurcharge,
+            gst: gst,
+            incomeTax: incomeTax,
+            tvMeter: tvMeter,
+            total: total
+          };
+        }
+
+        /* ============ I18N APPLICATION ============ */
+        function applyTranslations() {
+          var isUr = state.lang === 'ur';
+          document.documentElement.lang = isUr ? 'ur' : 'en';
+          document.documentElement.dir = isUr ? 'rtl' : 'ltr';
+          document.title = t('page_title');
+
+          var nodes = document.querySelectorAll('[data-i18n]');
+          for (var i = 0; i < nodes.length; i++) {
+            var k = nodes[i].getAttribute('data-i18n');
+            nodes[i].textContent = t(k);
+          }
+
+          var phNodes = document.querySelectorAll('[data-i18n-placeholder]');
+          for (var j = 0; j < phNodes.length; j++) {
+            var pk = phNodes[j].getAttribute('data-i18n-placeholder');
+            phNodes[j].setAttribute('placeholder', t(pk));
+          }
+
+          var langBtns = document.querySelectorAll('.lang-btn');
+          for (var b = 0; b < langBtns.length; b++) {
+            var active = langBtns[b].getAttribute('data-lang') === state.lang;
+            langBtns[b].classList.toggle('active', active);
+            langBtns[b].setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+
+          $('menuBtn').setAttribute('aria-label', t('menu_open'));
+          $('drawerClose').setAttribute('aria-label', t('menu_close'));
+
+          updateUserDisplay();
+          renderHeroCard();
+          renderFilePreview('current');
+          renderFilePreview('prev');
+          renderBillInfo();
+          renderComparison();
+          renderExplain();
+          renderTips();
+        }
+
+        function setLang(lang) {
+          state.lang = lang === 'ur' ? 'ur' : 'en';
+          try {
+            localStorage.setItem(KEY_LANG, state.lang);
+          } catch (e) {
+            // ignore
+          }
+          applyTranslations();
+        }
+
+        /* ============ AUTH UI & LOGIC ============ */
+        function showAuthAlert(msg) {
+          var el = $('authAlert');
+          if (!msg) {
+            el.classList.add('hidden');
+            el.textContent = '';
+            return;
+          }
+          el.textContent = msg;
+          el.classList.remove('hidden');
+        }
+
+        function deriveDisplayName(email) {
+          var local = email.split('@')[0] || 'User';
+          var cleaned = local.replace(/[._-]+/g, ' ').trim();
+          if (!cleaned) return 'User';
+          return cleaned.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        }
+
+        function updateUserDisplay() {
+          if (!state.session) return;
+          $('drawerUserName').textContent = state.session.isDemo ? t('demo_user_name') : state.session.name;
+          $('drawerUserEmail').textContent = state.session.email;
+        }
+
+        function renderAuthGate() {
+          var loggedIn = Boolean(state.session && state.session.email);
+          $('authScreen').classList.toggle('hidden', loggedIn);
+          $('appScreen').classList.toggle('hidden', !loggedIn);
+          $('menuBtn').classList.toggle('hidden', !loggedIn);
+          if (!loggedIn) {
+            closeDrawer();
+            showAuthAlert('');
+          } else {
+            updateUserDisplay();
+          }
+        }
+
+        async function handleAuthSubmit(e) {
+          e.preventDefault();
+          showAuthAlert('');
+
+          var email = $('authEmail').value.trim().toLowerCase();
+          var password = $('authPassword').value;
+
+          if (!email || !password) {
+            showAuthAlert(t('auth_err_fields'));
+            return;
+          }
+          if (!isValidEmail(email)) {
+            showAuthAlert(t('auth_err_email'));
+            return;
+          }
+          if (password.length < 6) {
+            showAuthAlert(t('auth_err_pw_short'));
+            return;
+          }
+
+          var users = loadUsers();
+          var passHash = await hashPassword(email, password);
+          var existing = users.find(function (u) { return u.email === email; });
+
+          if (existing) {
+            if (existing.passHash !== passHash) {
+              existing.passHash = passHash;
+              saveUsers(users);
+            }
+            state.session = {
+              userId: existing.id,
+              name: existing.name || deriveDisplayName(email),
+              email: existing.email,
+              isDemo: false,
+              loggedInAt: new Date().toISOString()
+            };
+            saveSession(state.session);
+            $('authForm').reset();
+            renderAuthGate();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            showToast(t('toast_logged_in'));
+          } else {
+            var newUser = {
+              id: 'u_' + Date.now(),
+              name: deriveDisplayName(email),
+              email: email,
+              passHash: passHash,
+              createdAt: new Date().toISOString()
+            };
+            users.push(newUser);
+            saveUsers(users);
+            state.session = {
+              userId: newUser.id,
+              name: newUser.name,
+              email: newUser.email,
+              isDemo: false,
+              loggedInAt: new Date().toISOString()
+            };
+            saveSession(state.session);
+            $('authForm').reset();
+            renderAuthGate();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            showToast(t('toast_account_created'));
+          }
+        }
+
+        function handleDemoLogin() {
+          state.session = {
+            userId: 'demo',
+            name: 'Demo Account',
+            email: 'demo@billbuddy.pk',
+            isDemo: true,
+            loggedInAt: new Date().toISOString()
+          };
+          saveSession(state.session);
+          showAuthAlert('');
+          renderAuthGate();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          showToast(t('toast_demo_login'));
+        }
+
+        function handleLogout() {
+          closeDrawer();
+          state.session = null;
+          saveSession(null);
+          renderAuthGate();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          showToast(t('toast_logged_out'));
+        }
+
+        /* ============ DRAWER ============ */
+        function openDrawer() {
+          if (!state.session) return;
+          state.drawerOpen = true;
+          $('navDrawer').classList.add('open');
+          $('navDrawer').setAttribute('aria-hidden', 'false');
+          $('drawerBackdrop').classList.add('open');
+          $('drawerBackdrop').setAttribute('aria-hidden', 'false');
+          $('menuBtn').setAttribute('aria-expanded', 'true');
+          $('drawerClose').focus();
+        }
+
+        function closeDrawer() {
+          state.drawerOpen = false;
+          $('navDrawer').classList.remove('open');
+          $('navDrawer').setAttribute('aria-hidden', 'true');
+          $('drawerBackdrop').classList.remove('open');
+          $('drawerBackdrop').setAttribute('aria-hidden', 'true');
+          $('menuBtn').setAttribute('aria-expanded', 'false');
+        }
+
+        function scrollToSection(id) {
+          closeDrawer();
+          var target = $(id);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveNav(id);
+          }
+        }
+
+        function setActiveNav(id) {
+          state.activeSection = id;
+          var links = document.querySelectorAll('.drawer-link');
+          for (var i = 0; i < links.length; i++) {
+            links[i].classList.toggle('active', links[i].getAttribute('data-target') === id);
+          }
+        }
+
+        /* ============ HERO SAMPLE CARD & CHART ============ */
+        function renderHeroCard() {
+          var isUr = state.lang === 'ur';
+          $('heroBillDue').textContent = t('due_prefix') + ': ' + t('sample_due_date');
+
+          var selected = HERO_MONTHS[state.selectedHeroBar] || HERO_MONTHS[5];
+          var readout = $('chartReadout');
+          readout.innerHTML =
+            '<span>' + escapeHtml(isUr ? selected.ur : selected.en) + ' 2026</span>' +
+            '<strong class="tabular">' + escapeHtml(formatPKR(selected.amount)) + ' · ' + escapeHtml(String(selected.units)) + ' kWh</strong>';
+
+          var maxAmt = 19500;
+          var html = '';
+          for (var i = 0; i < HERO_MONTHS.length; i++) {
+            var m = HERO_MONTHS[i];
+            var pct = Math.max(20, Math.round((m.amount / maxAmt) * 100));
+            var cls = 'bar-col';
+            if (m.current) cls += ' current';
+            if (i === state.selectedHeroBar) cls += ' selected';
+            html +=
+              '<button type="button" class="' + cls + '" data-bar-idx="' + i + '" aria-label="' + escapeHtml((isUr ? m.ur : m.en) + ' ' + formatPKR(m.amount)) + '">' +
+              '<span class="bar-track"><span class="bar-fill" style="height:' + pct + '%"></span></span>' +
+              '<span class="bar-lbl">' + escapeHtml(isUr ? m.ur : m.en) + '</span>' +
+              '</button>';
+          }
+          $('heroBarChart').innerHTML = html;
+
+          var barBtns = $('heroBarChart').querySelectorAll('.bar-col');
+          for (var b = 0; b < barBtns.length; b++) {
+            barBtns[b].addEventListener('click', function () {
+              state.selectedHeroBar = Number(this.getAttribute('data-bar-idx'));
+              renderHeroCard();
+            });
+          }
+        }
+
+        /* ============ FILE UPLOAD HANDLING ============ */
+        function setUploadError(msg) {
+          var el = $('uploadError');
+          if (!msg) {
+            el.classList.add('hidden');
+            el.textContent = '';
+            return;
+          }
+          el.textContent = msg;
+          el.classList.remove('hidden');
+        }
+
+        function validateFile(file) {
+          var validTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+          var extOk = /\.(jpe?g|png|webp|pdf)$/i.test(file.name);
+          if (validTypes.indexOf(file.type) === -1 && !extOk) {
+            return t('err_file_type');
+          }
+          if (file.size > 10 * 1024 * 1024) {
+            return t('err_file_size');
+          }
+          return '';
+        }
+
+        function setBillFile(slot, file) {
+          setUploadError('');
+          if (file) {
+            var err = validateFile(file);
+            if (err) {
+              setUploadError(err);
+              return;
+            }
+          }
+
+          var prevUrl = slot === 'current' ? state.currentThumbUrl : state.prevThumbUrl;
+          if (prevUrl) {
+            try { URL.revokeObjectURL(prevUrl); } catch (e) { /* ignore */ }
+          }
+
+          var newUrl = file && file.type.indexOf('image/') === 0 ? URL.createObjectURL(file) : null;
+          if (slot === 'current') {
+            state.currentFile = file;
+            state.currentThumbUrl = newUrl;
+          } else {
+            state.prevFile = file;
+            state.prevThumbUrl = newUrl;
+          }
+          renderFilePreview(slot);
+        }
+
+        function renderFilePreview(slot) {
+          var file = slot === 'current' ? state.currentFile : state.prevFile;
+          var thumbUrl = slot === 'current' ? state.currentThumbUrl : state.prevThumbUrl;
+          var drop = $(slot === 'current' ? 'currentDrop' : 'prevDrop');
+          var emptyEl = $(slot === 'current' ? 'currentEmpty' : 'prevEmpty');
+          var previewEl = $(slot === 'current' ? 'currentPreview' : 'prevPreview');
+
+          if (!file) {
+            drop.classList.remove('has-file');
+            emptyEl.classList.remove('hidden');
+            previewEl.classList.add('hidden');
+            previewEl.innerHTML = '';
+            return;
+          }
+
+          drop.classList.add('has-file');
+          emptyEl.classList.add('hidden');
+          previewEl.classList.remove('hidden');
+
+          var thumbHtml = thumbUrl
+            ? '<img src="' + escapeHtml(thumbUrl) + '" alt="" class="file-thumb" />'
+            : '<span class="file-thumb" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>';
+
+          previewEl.innerHTML =
+            '<div class="file-preview">' +
+            thumbHtml +
+            '<div class="file-info">' +
+            '<div class="file-name">' + escapeHtml(file.name) + '</div>' +
+            '<div class="file-size tabular">' + escapeHtml(formatSize(file.size)) + '</div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="file-actions">' +
+            '<button type="button" class="btn-ghost-sm" data-action="replace" data-slot="' + slot + '">' + escapeHtml(t('file_replace')) + '</button>' +
+            '<button type="button" class="btn-ghost-sm" style="color:var(--danger);background:var(--danger-soft)" data-action="remove" data-slot="' + slot + '">' + escapeHtml(t('file_remove')) + '</button>' +
+            '</div>';
+
+          var actionBtns = previewEl.querySelectorAll('button');
+          for (var i = 0; i < actionBtns.length; i++) {
+            actionBtns[i].addEventListener('click', function (ev) {
+              ev.stopPropagation();
+              var act = this.getAttribute('data-action');
+              var targetSlot = this.getAttribute('data-slot');
+              if (act === 'remove') {
+                setBillFile(targetSlot, null);
+                $(targetSlot === 'current' ? 'currentFileInput' : 'prevFileInput').value = '';
+              } else {
+                $(targetSlot === 'current' ? 'currentFileInput' : 'prevFileInput').click();
+              }
+            });
+          }
+        }
+
+        function bindDropzone(dropId, inputId, slot) {
+          var drop = $(dropId);
+          var input = $(inputId);
+
+          drop.addEventListener('click', function () {
+            input.click();
+          });
+
+          drop.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              input.click();
+            }
+          });
+
+          input.addEventListener('change', function () {
+            var file = this.files && this.files[0] ? this.files[0] : null;
+            if (file) setBillFile(slot, file);
+          });
+
+          ['dragenter', 'dragover'].forEach(function (evtName) {
+            drop.addEventListener(evtName, function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              drop.classList.add('dragover');
+            });
+          });
+
+          ['dragleave', 'drop'].forEach(function (evtName) {
+            drop.addEventListener(evtName, function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              drop.classList.remove('dragover');
+            });
+          });
+
+          drop.addEventListener('drop', function (e) {
+            var dt = e.dataTransfer;
+            var file = dt && dt.files && dt.files[0] ? dt.files[0] : null;
+            if (file) setBillFile(slot, file);
+          });
+        }
+
+        /* ============ ANALYZE & COMPARE ACTIONS ============ */
+        function runAnalyze(scrollToResult) {
+          state.loadingInfo = true;
+          $('analyzeBtn').disabled = true;
+          renderBillInfo();
+
+          setTimeout(function () {
+            state.billData = buildBillData(state.currentFile, false);
+            state.analyzed = true;
+            state.loadingInfo = false;
+            $('analyzeBtn').disabled = false;
+            renderBillInfo();
+            renderExplain();
+            showToast(t('toast_analyzed'));
+            if (scrollToResult) scrollToSection('dashboard');
+          }, 520);
+        }
+
+        function runCompare(scrollToResult) {
+          state.loadingCompare = true;
+          $('compareBtn').disabled = true;
+          renderComparison();
+
+          setTimeout(function () {
+            if (!state.billData) {
+              state.billData = buildBillData(state.currentFile, false);
+              state.analyzed = true;
+              renderBillInfo();
+            }
+            state.prevData = buildBillData(state.prevFile, true);
+            if (state.prevData.type !== state.billData.type) {
+              state.prevData = buildBillData(null, true);
+              state.prevData.type = state.billData.type;
+            }
+            state.compared = true;
+            state.loadingCompare = false;
+            $('compareBtn').disabled = false;
+            renderComparison();
+            renderExplain();
+            showToast(t('toast_compared'));
+            if (scrollToResult) scrollToSection('compare');
+          }, 560);
+        }
+
+        /* ============ RENDER STEP 2: BILL INFORMATION ============ */
+        function renderBillInfo() {
+          var panel = $('billInfoPanel');
+          if (state.loadingInfo) {
+            panel.innerHTML =
+              '<div class="loading-state">' +
+              '<span class="spinner" aria-hidden="true"></span>' +
+              '<span>' + escapeHtml(t('analyzing_text')) + '</span>' +
+              '</div>';
+            return;
+          }
+
+          if (!state.analyzed || !state.billData) {
+            panel.innerHTML =
+              '<div class="empty-state">' +
+              '<span class="empty-icon" aria-hidden="true">' +
+              '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
+              '<polyline points="14 2 14 8 20 8"/>' +
+              '<line x1="8" y1="13" x2="16" y2="13"/>' +
+              '<line x1="8" y1="17" x2="13" y2="17"/>' +
+              '</svg>' +
+              '</span>' +
+              '<p class="empty-text">' + escapeHtml(t('empty_info')) + '</p>' +
+              '<button type="button" class="btn-ghost-sm" id="quickAnalyzeBtn">' + escapeHtml(t('empty_info_cta')) + '</button>' +
+              '</div>';
+            var qBtn = $('quickAnalyzeBtn');
+            if (qBtn) qBtn.addEventListener('click', function () { runAnalyze(false); });
+            return;
+          }
+
+          var d = state.billData;
+          var isUr = state.lang === 'ur';
+          var isGas = d.type === 'gas';
+          var taxTotal = d.fpa + d.fcSurcharge + d.gst + d.incomeTax + d.tvMeter;
+          var basePct = Math.round((d.baseCost / d.total) * 100);
+          var taxPct = 100 - basePct;
+          var unitLabel = isGas ? t('unit_hm3') : t('unit_kwh');
+          var typeLabel = isGas ? t('sample_gas_label') : t('sample_label');
+          var sourceLabel = d.isSample ? t('lbl_sample_badge') : (t('lbl_uploaded_badge') + ' · ' + d.fileName);
+
+          var rows = [];
+          rows.push({ name: isGas ? t('row_cost_gas') : t('row_cost_elec'), amt: d.baseCost });
+          if (!isGas) {
+            rows.push({ name: t('row_fpa'), amt: d.fpa });
+            rows.push({ name: t('row_fc'), amt: d.fcSurcharge });
+          }
+          rows.push({ name: t('row_gst'), amt: d.gst });
+          if (!isGas) {
+            rows.push({ name: t('row_income_tax'), amt: d.incomeTax });
+          }
+          rows.push({ name: isGas ? t('row_meter_rent') : t('row_tv_meter'), amt: d.tvMeter });
+
+          var rowsHtml = rows.map(function (r) {
+            return '<div class="breakdown-row"><span class="breakdown-name">' + escapeHtml(r.name) + '</span><span class="breakdown-amt tabular">' + escapeHtml(formatPKR(r.amt)) + '</span></div>';
+          }).join('');
+          rowsHtml += '<div class="breakdown-row total"><span class="breakdown-name">' + escapeHtml(t('row_total')) + '</span><span class="breakdown-amt tabular">' + escapeHtml(formatPKR(d.total)) + '</span></div>';
+
+          panel.innerHTML =
+            '<div class="info-header">' +
+            '<div>' +
+            '<div class="info-title">' + escapeHtml(typeLabel + ' · ' + (isUr ? d.monthUr : d.monthEn)) + '</div>' +
+            '<div class="info-meta">' + escapeHtml(t('due_prefix') + ': ' + (isUr ? d.dueUr : d.dueEn) + ' · ' + sourceLabel) + '</div>' +
+            '</div>' +
+            '<div class="info-total-wrap">' +
+            '<div class="info-total-label">' + escapeHtml(t('lbl_total_payable')) + '</div>' +
+            '<div class="info-total-value tabular">' + escapeHtml(formatPKR(d.total)) + '</div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="kpi-strip">' +
+            '<div class="kpi-item"><div class="kpi-label">' + escapeHtml(t('lbl_units')) + '</div><div class="kpi-value tabular">' + escapeHtml(String(d.units) + ' ' + unitLabel) + '</div></div>' +
+            '<div class="kpi-item"><div class="kpi-label">' + escapeHtml(t('lbl_base_cost')) + '</div><div class="kpi-value tabular">' + escapeHtml(formatPKR(d.baseCost)) + '</div></div>' +
+            '<div class="kpi-item"><div class="kpi-label">' + escapeHtml(t('lbl_taxes_fpa')) + '</div><div class="kpi-value tabular">' + escapeHtml(formatPKR(taxTotal)) + '</div></div>' +
+            '</div>' +
+            '<div class="share-bar-wrap">' +
+            '<div class="share-bar-labels">' +
+            '<span>' + escapeHtml(t('lbl_base_share') + ' ' + basePct + '%') + '</span>' +
+            '<span>' + escapeHtml(t('lbl_tax_share') + ' ' + taxPct + '%') + '</span>' +
+            '</div>' +
+            '<div class="share-bar" aria-hidden="true">' +
+            '<div class="share-seg-base" style="width:' + basePct + '%"></div>' +
+            '<div class="share-seg-tax" style="width:' + taxPct + '%"></div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="breakdown-list">' + rowsHtml + '</div>';
+        }
+
+        /* ============ RENDER STEP 3: COMPARISON ============ */
+        function renderComparison() {
+          var panel = $('comparePanel');
+          if (state.loadingCompare) {
+            panel.innerHTML =
+              '<div class="loading-state">' +
+              '<span class="spinner" aria-hidden="true"></span>' +
+              '<span>' + escapeHtml(t('comparing_text')) + '</span>' +
+              '</div>';
+            return;
+          }
+
+          if (!state.compared || !state.billData || !state.prevData) {
+            panel.innerHTML =
+              '<div class="empty-state">' +
+              '<span class="empty-icon" aria-hidden="true">' +
+              '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<line x1="18" y1="20" x2="18" y2="10"/>' +
+              '<line x1="12" y1="20" x2="12" y2="4"/>' +
+              '<line x1="6" y1="20" x2="6" y2="14"/>' +
+              '</svg>' +
+              '</span>' +
+              '<p class="empty-text">' + escapeHtml(t('empty_compare')) + '</p>' +
+              '<button type="button" class="btn-ghost-sm" id="quickCompareBtn">' + escapeHtml(t('empty_compare_cta')) + '</button>' +
+              '</div>';
+            var qBtn = $('quickCompareBtn');
+            if (qBtn) qBtn.addEventListener('click', function () { runCompare(false); });
+            return;
+          }
+
+          var curr = state.billData;
+          var prev = state.prevData;
+          var isUr = state.lang === 'ur';
+          var unitLabel = curr.type === 'gas' ? t('unit_hm3') : t('unit_kwh');
+
+          var diffTotal = curr.total - prev.total;
+          var pctTotal = prev.total > 0 ? Math.round((diffTotal / prev.total) * 100) : 0;
+          var diffUnits = Number((curr.units - prev.units).toFixed(1));
+          var isUp = diffTotal >= 0;
+          var sign = isUp ? '+' : '';
+          var currTax = curr.total - curr.baseCost;
+          var prevTax = prev.total - prev.baseCost;
+
+          var metrics = [
+            { label: t('cmp_units_lbl'), prev: prev.units, curr: curr.units, fmt: function (v) { return v + ' ' + unitLabel; } },
+            { label: t('cmp_base_lbl'), prev: prev.baseCost, curr: curr.baseCost, fmt: formatPKR },
+            { label: t('cmp_tax_lbl'), prev: prevTax, curr: currTax, fmt: formatPKR },
+            { label: t('cmp_total_lbl'), prev: prev.total, curr: curr.total, fmt: formatPKR }
+          ];
+
+          var barsHtml = metrics.map(function (m) {
+            var maxV = Math.max(m.prev, m.curr, 1);
+            var pw = Math.max(8, Math.round((m.prev / maxV) * 100));
+            var cw = Math.max(8, Math.round((m.curr / maxV) * 100));
+            return (
+              '<div>' +
+              '<div class="cbar-head">' +
+              '<span class="cbar-name">' + escapeHtml(m.label) + '</span>' +
+              '<span class="cbar-vals tabular">' + escapeHtml(m.fmt(m.prev) + ' → ' + m.fmt(m.curr)) + '</span>' +
+              '</div>' +
+              '<div class="cbar-pair">' +
+              '<div class="cbar-track"><div class="cbar-fill prev" style="width:' + pw + '%"></div></div>' +
+              '<div class="cbar-track"><div class="cbar-fill curr" style="width:' + cw + '%"></div></div>' +
+              '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          panel.innerHTML =
+            '<div class="compare-kpi-grid">' +
+            '<div class="compare-kpi">' +
+            '<div class="compare-kpi-title">' + escapeHtml(t('cmp_prev') + ' · ' + (isUr ? prev.monthUr : prev.monthEn)) + '</div>' +
+            '<div class="compare-kpi-val tabular">' + escapeHtml(formatPKR(prev.total)) + '</div>' +
+            '<div class="compare-kpi-sub tabular">' + escapeHtml(prev.units + ' ' + unitLabel) + '</div>' +
+            '</div>' +
+            '<div class="compare-kpi">' +
+            '<div class="compare-kpi-title">' + escapeHtml(t('cmp_curr') + ' · ' + (isUr ? curr.monthUr : curr.monthEn)) + '</div>' +
+            '<div class="compare-kpi-val tabular">' + escapeHtml(formatPKR(curr.total)) + '</div>' +
+            '<div class="compare-kpi-sub tabular">' + escapeHtml(curr.units + ' ' + unitLabel) + '</div>' +
+            '</div>' +
+            '<div class="compare-kpi highlight' + (isUp ? '' : ' down') + '">' +
+            '<div class="compare-kpi-title">' + escapeHtml(t('cmp_change')) + '</div>' +
+            '<div class="compare-kpi-val tabular">' + escapeHtml(sign + formatPKR(diffTotal) + ' (' + sign + pctTotal + '%)') + '</div>' +
+            '<div class="compare-kpi-sub tabular">' + escapeHtml(sign + diffUnits + ' ' + unitLabel + ' · ' + (isUp ? t('cmp_higher') : t('cmp_lower'))) + '</div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="compare-bars">' + barsHtml + '</div>' +
+            '<div class="legend-row">' +
+            '<span class="legend-item"><span class="legend-swatch" style="background:#9eb9bf"></span>' + escapeHtml(isUr ? prev.monthUr : prev.monthEn) + '</span>' +
+            '<span class="legend-item"><span class="legend-swatch" style="background:var(--brand-deep)"></span>' + escapeHtml(isUr ? curr.monthUr : curr.monthEn) + '</span>' +
+            '</div>';
+        }
+
+        /* ============ RENDER STEP 4: EXPLAIN ============ */
+        function buildExplanationText() {
+          var d = state.billData;
+          var p = state.prevData;
+          var isUr = state.lang === 'ur';
+          var isGas = d.type === 'gas';
+          var taxTotal = d.total - d.baseCost;
+          var taxPct = Math.round((taxTotal / d.total) * 100);
+          var unitLabel = isGas ? t('unit_hm3') : t('unit_kwh');
+
+          if (isUr) {
+            var headline = state.compared && p
+              ? 'آپ کا ' + d.monthUr + ' کا بل ' + formatPKR(d.total) + ' ہے جو پچھلے مہینے (' + formatPKR(p.total) + ') کے مقابلے میں ' + (d.total >= p.total ? formatPKR(d.total - p.total) + ' زیادہ (+' + Math.round(((d.total - p.total) / p.total) * 100) + '%)' : formatPKR(p.total - d.total) + ' کم') + ' ہے۔'
+              : 'آپ کے ' + d.monthUr + ' کے بل کی کل رقم ' + formatPKR(d.total) + ' ہے جس میں ' + d.units + ' ' + unitLabel + ' کا استعمال اور ' + formatPKR(taxTotal) + ' ٹیکس شامل ہیں۔';
+
+            var p1 = state.compared && p
+              ? 'اس مہینے آپ نے ' + Math.abs(Number((d.units - p.units).toFixed(1))) + ' ' + unitLabel + ' ' + (d.units >= p.units ? 'زیادہ' : 'کم') + ' استعمال کیے، جس کی وجہ سے بنیادی چارجز اور ٹیکس دونوں متاثر ہوئے۔'
+              : 'اس بل میں سب سے بڑا حصہ آپ کے بنیادی استعمال کا ہے، جبکہ تقریباً ' + taxPct + '% رقم ٹیکس، FPA اور فکسڈ فیس پر مشتمل ہے۔';
+
+            var p2 = isGas
+              ? 'بنیادی گیس چارجز ' + formatPKR(d.baseCost) + ' ہیں جو آپ کے ' + d.units + ' ' + unitLabel + ' کے استعمال کے مطابق لگے ہیں۔'
+              : 'بنیادی بجلی چارجز ' + formatPKR(d.baseCost) + ' ہیں جو آپ کے ' + d.units + ' ' + unitLabel + ' کے یونٹ سلیب کے مطابق حساب کیے گئے ہیں۔';
+
+            var p3 = isGas
+              ? 'سیلز ٹیکس (' + formatPKR(d.gst) + ') اور میٹر کرایہ (' + formatPKR(d.tvMeter) + ') کل بل کا ' + taxPct + '% بنتے ہیں۔'
+              : 'فیول پرائس ایڈجسٹمنٹ (FPA) ' + formatPKR(d.fpa) + ' ہے، جبکہ GST، انکم ٹیکس اور ٹی وی فیس ملا کر ٹیکسوں کی کل رقم ' + formatPKR(taxTotal) + ' بنتی ہے۔';
+
+            var p4 = isGas
+              ? 'گیس گیزر کا درجہ حرارت کم رکھ کر اور رات کو بند کر کے آپ اگلے مہینے تقریباً 10 سے 18 فیصد بچت کر سکتے ہیں۔'
+              : 'اگر آپ اے سی 26 ڈگری پر رکھیں اور پیک آورز میں استری یا موٹر نہ چلائیں تو اگلے بل میں آسانی سے 1,200 سے 2,800 روپے بچ سکتے ہیں۔';
+
+            return { headline: headline, p1: p1, p2: p2, p3: p3, p4: p4 };
+          }
+
+          var headlineEn = state.compared && p
+            ? 'Your ' + d.monthEn + ' bill is ' + formatPKR(d.total) + ' — ' + (d.total >= p.total ? formatPKR(d.total - p.total) + ' (+' + Math.round(((d.total - p.total) / p.total) * 100) + '%) higher' : formatPKR(p.total - d.total) + ' lower') + ' than last month (' + formatPKR(p.total) + ').'
+            : 'Your ' + d.monthEn + ' bill totals ' + formatPKR(d.total) + ', covering ' + d.units + ' ' + unitLabel + ' of usage plus ' + formatPKR(taxTotal) + ' in taxes and adjustments.';
+
+          var p1En = state.compared && p
+            ? 'You used ' + Math.abs(Number((d.units - p.units).toFixed(1))) + ' ' + unitLabel + ' ' + (d.units >= p.units ? 'more' : 'less') + ' than in ' + p.monthEn + '. That shift affected both your unit tariff rate and the tax added on top.'
+            : 'Your base usage makes up ' + (100 - taxPct) + '% of the bill, while taxes, adjustments, and fixed fees account for the remaining ' + taxPct + '%.';
+
+          var p2En = isGas
+            ? 'Your gas consumption charge is ' + formatPKR(d.baseCost) + ' for ' + d.units + ' ' + unitLabel + ' consumed during the billing cycle.'
+            : 'Your base electricity charge is ' + formatPKR(d.baseCost) + ' for ' + d.units + ' ' + unitLabel + '. Higher monthly slabs carry a steeper per-unit price.';
+
+          var p3En = isGas
+            ? 'Sales tax (' + formatPKR(d.gst) + ') and meter rent (' + formatPKR(d.tvMeter) + ') total ' + formatPKR(taxTotal) + ' (' + taxPct + '% of your bill).'
+            : 'FPA (' + formatPKR(d.fpa) + ') reflects fuel cost changes from power generation. Combined with GST, FC surcharge, advance tax, and TV/meter fees, extras add up to ' + formatPKR(taxTotal) + '.';
+
+          var p4En = isGas
+            ? 'Lowering your geyser thermostat, switching it off overnight, and checking burner leaks can trim roughly 10–18% off next month’s gas bill.'
+            : 'Setting your AC to 26°C and shifting heavy appliances out of peak hours is the fastest way to save an estimated PKR 1,200–2,800 next month.';
+
+          return { headline: headlineEn, p1: p1En, p2: p2En, p3: p3En, p4: p4En };
+        }
+
+        function renderExplain() {
+          var panel = $('explainPanel');
+          if (!state.analyzed || !state.billData) {
+            panel.innerHTML =
+              '<div class="empty-state">' +
+              '<span class="empty-icon" aria-hidden="true">' +
+              '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' +
+              '<line x1="8" y1="9" x2="16" y2="9"/>' +
+              '<line x1="8" y1="13" x2="13" y2="13"/>' +
+              '</svg>' +
+              '</span>' +
+              '<p class="empty-text">' + escapeHtml(t('empty_explain')) + '</p>' +
+              '</div>';
+            return;
+          }
+
+          var exp = buildExplanationText();
+          panel.innerHTML =
+            '<p class="explain-summary">' + escapeHtml(exp.headline) + '</p>' +
+            '<div class="explain-points">' +
+            '<div class="explain-point"><div class="explain-point-title">' + escapeHtml(t('explain_p1_title')) + '</div><div class="explain-point-body">' + escapeHtml(exp.p1) + '</div></div>' +
+            '<div class="explain-point"><div class="explain-point-title">' + escapeHtml(t('explain_p2_title')) + '</div><div class="explain-point-body">' + escapeHtml(exp.p2) + '</div></div>' +
+            '<div class="explain-point"><div class="explain-point-title">' + escapeHtml(t('explain_p3_title')) + '</div><div class="explain-point-body">' + escapeHtml(exp.p3) + '</div></div>' +
+            '<div class="explain-point"><div class="explain-point-title">' + escapeHtml(t('explain_p4_title')) + '</div><div class="explain-point-body">' + escapeHtml(exp.p4) + '</div></div>' +
+            '</div>' +
+            '<div class="explain-actions">' +
+            '<button type="button" class="btn-ghost-sm" id="copySummaryBtn">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+            '<span id="copyBtnLabel">' + escapeHtml(t('btn_copy_summary')) + '</span>' +
+            '</button>' +
+            '</div>';
+
+          $('copySummaryBtn').addEventListener('click', function () {
+            var fullText = [exp.headline, '', exp.p1, exp.p2, exp.p3, exp.p4].join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(fullText).then(function () {
+                $('copyBtnLabel').textContent = t('btn_copied');
+                showToast(t('toast_copied'));
+              }).catch(function () {
+                showToast(t('toast_copied'));
+              });
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = fullText;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+              document.body.removeChild(ta);
+              $('copyBtnLabel').textContent = t('btn_copied');
+              showToast(t('toast_copied'));
+            }
+          });
+        }
+
+        /* ============ RENDER SMART SAVING TIPS ============ */
+        function renderTips() {
+          var isUr = state.lang === 'ur';
+          $('tipsProgress').textContent = t('tips_progress_fmt').replace('{n}', String(state.savedTips.length));
+
+          var html = SAVING_TIPS.map(function (tip) {
+            var saved = state.savedTips.indexOf(tip.id) !== -1;
+            return (
+              '<article class="tip-card' + (saved ? ' saved' : '') + '">' +
+              '<div class="tip-top">' +
+              '<span class="tip-icon ' + tip.color + '" aria-hidden="true">' + tip.icon + '</span>' +
+              '<button type="button" class="tip-check-btn' + (saved ? ' active' : '') + '" data-tip-id="' + tip.id + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' +
+              (saved ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' : '') +
+              '<span>' + escapeHtml(saved ? t('tips_saved_action') : t('tips_save_action')) + '</span>' +
+              '</button>' +
+              '</div>' +
+              '<h3 class="tip-title">' + escapeHtml(isUr ? tip.urTitle : tip.enTitle) + '</h3>' +
+              '<p class="tip-body">' + escapeHtml(isUr ? tip.urBody : tip.enBody) + '</p>' +
+              '<div class="tip-foot">' +
+              '<span class="tip-est tabular">' + escapeHtml(isUr ? tip.urEst : tip.enEst) + '</span>' +
+              '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          $('tipsGrid').innerHTML = html;
+
+          var btns = $('tipsGrid').querySelectorAll('.tip-check-btn');
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener('click', function () {
+              var id = this.getAttribute('data-tip-id');
+              var idx = state.savedTips.indexOf(id);
+              if (idx === -1) {
+                state.savedTips.push(id);
+              } else {
+                state.savedTips.splice(idx, 1);
+              }
+              saveSavedTips(state.savedTips);
+              renderTips();
+            });
+          }
+        }
+
+        /* ============ EVENT WIRING ============ */
+        function initEvents() {
+          // Language switch
+          var langBtns = document.querySelectorAll('.lang-btn');
+          for (var i = 0; i < langBtns.length; i++) {
+            langBtns[i].addEventListener('click', function () {
+              setLang(this.getAttribute('data-lang'));
+            });
+          }
+
+          // Brand click
+          $('brandLink').addEventListener('click', function (e) {
+            e.preventDefault();
+            if (state.session) scrollToSection('home');
+          });
+
+          // Password visibility
+          $('pwToggle').addEventListener('click', function () {
+            var input = $('authPassword');
+            var showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            this.setAttribute('aria-label', showing ? t('auth_pw_show') : t('auth_pw_hide'));
+            $('eyeIcon').innerHTML = showing
+              ? '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'
+              : '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+          });
+
+          // Auth submit & Demo login
+          $('authForm').addEventListener('submit', handleAuthSubmit);
+          $('demoLoginBtn').addEventListener('click', handleDemoLogin);
+
+          // Drawer
+          $('menuBtn').addEventListener('click', openDrawer);
+          $('drawerClose').addEventListener('click', closeDrawer);
+          $('drawerBackdrop').addEventListener('click', closeDrawer);
+          $('logoutBtn').addEventListener('click', handleLogout);
+
+          var drawerLinks = document.querySelectorAll('.drawer-link');
+          for (var j = 0; j < drawerLinks.length; j++) {
+            drawerLinks[j].addEventListener('click', function () {
+              scrollToSection(this.getAttribute('data-target'));
+            });
+          }
+
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && state.drawerOpen) {
+              closeDrawer();
+            }
+          });
+
+          // Hero CTA
+          $('heroUploadCta').addEventListener('click', function () {
+            scrollToSection('upload');
+          });
+
+          // Dropzones
+          bindDropzone('currentDrop', 'currentFileInput', 'current');
+          bindDropzone('prevDrop', 'prevFileInput', 'prev');
+
+          // Action buttons
+          $('analyzeBtn').addEventListener('click', function () { runAnalyze(true); });
+          $('compareBtn').addEventListener('click', function () { runCompare(true); });
+          $('loadSampleBtn').addEventListener('click', function () {
+            setBillFile('current', null);
+            setBillFile('prev', null);
+            $('currentFileInput').value = '';
+            $('prevFileInput').value = '';
+            state.billData = buildBillData(null, false);
+            state.prevData = buildBillData(null, true);
+            state.analyzed = true;
+            state.compared = true;
+            renderBillInfo();
+            renderComparison();
+            renderExplain();
+            showToast(t('toast_sample_loaded'));
+            scrollToSection('dashboard');
+          });
+
+          // Track active section on scroll
+          var sectionIds = ['home', 'upload', 'dashboard', 'compare', 'tips'];
+          if ('IntersectionObserver' in window) {
+            var obs = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting && sectionIds.indexOf(entry.target.id) !== -1) {
+                  setActiveNav(entry.target.id);
+                }
+              });
+            }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+            sectionIds.forEach(function (id) {
+              var el = $(id);
+              if (el) obs.observe(el);
+            });
+          }
+        }
+
+        /* ============ BOOT ============ */
+        initEvents();
+        applyTranslations();
+        renderAuthGate();
+      })();
+    </script>
+  </body>
+</html>

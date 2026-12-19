@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BillBuddy AI – Bill Comparison (demo)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{--bg:#f5f7fa;--ink:#1b2430;--mute:#5d6877;--surface:#fff;--line:#d9dee5;--accent:#0f6b5c}
+  @media (prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#e8ecf2;--mute:#a2adbb;--surface:#1a2029;--line:#323c49;--accent:#4fc3ad}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  main{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:1.4rem;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  fieldset{border:0;margin:0;padding:0}legend{font-weight:700;margin-bottom:6px}
+  label{display:block;font-size:.85rem;color:var(--mute);margin-top:8px}
+  input,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button[aria-pressed=true]{outline:2px solid var(--accent)}
+  button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+  details summary{cursor:pointer;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <h1>BillBuddy AI: compare bills</h1>
+  <p class="sub">Member 3 module demo. In the real site, these two bills come from Member 2's extractor.</p>
+
+  <div class="panel">
+    <div class="cols">
+      <fieldset><legend>Current bill</legend>
+        <label for="c-amount">Amount (Rs.)</label><input id="c-amount" inputmode="decimal">
+        <label for="c-units">Units consumed</label><input id="c-units" inputmode="decimal">
+        <label for="c-start">Period start (DD/MM/YYYY, optional)</label><input id="c-start">
+        <label for="c-end">Period end (optional)</label><input id="c-end">
+      </fieldset>
+      <fieldset><legend>Previous bill</legend>
+        <label for="p-amount">Amount (Rs.)</label><input id="p-amount" inputmode="decimal">
+        <label for="p-units">Units consumed</label><input id="p-units" inputmode="decimal">
+        <label for="p-start">Period start (optional)</label><input id="p-start">
+        <label for="p-end">Period end (optional)</label><input id="p-end">
+      </fieldset>
+    </div>
+    <div class="row">
+      <button class="primary" id="go" type="button">Compare bills</button>
+      <button type="button" data-sample="elec">Electricity sample</button>
+      <button type="button" data-sample="gas">Gas sample</button>
+      <button type="button" data-sample="same">Same-bill check</button>
+      <span style="flex:1"></span>
+      <button type="button" id="en" aria-pressed="true">English</button>
+      <button type="button" id="ur" aria-pressed="false">اردو</button>
+    </div>
+    <details style="margin-top:12px"><summary>Test with JSON from the extractor</summary>
+      <textarea id="json" rows="5" spellcheck="false" placeholder='{"current":{"amount":"Rs. 12,450","units":412},"previous":{"amount":9800,"units":350}}'></textarea>
+      <div class="row"><button type="button" id="runjson">Compare JSON</button></div>
+    </details>
+  </div>
+
+  <div id="out" aria-live="polite"></div>
+</main>
+
+<script src="assets/billCompare.js"></script>
+<script>
+  var lang = 'en', last = null, $ = function (id) { return document.getElementById(id); };
+  var SAMPLES = {
+    elec: { c: { amount: 18450, units: 520, start: '05/11/2026', end: '05/12/2026' }, p: { amount: 12300, units: 410, start: '05/10/2026', end: '05/11/2026' } },
+    gas:  { c: { amount: 1850, units: 38, start: '01/12/2026', end: '31/12/2026' }, p: { amount: 2100, units: 44, start: '01/11/2026', end: '30/11/2026' } },
+    same: { c: { amount: 5000, units: 300 }, p: { amount: 5000, units: 300 } }
+  };
+  function fill(prefix, o) { ['amount', 'units', 'start', 'end'].forEach(function (k) { $(prefix + '-' + k).value = o[k] === undefined ? '' : o[k]; }); }
+  function read(prefix) { return { amount: $(prefix + '-amount').value, units: $(prefix + '-units').value, periodStart: $(prefix + '-start').value, periodEnd: $(prefix + '-end').value }; }
+  function show(result) { last = result; BillCompare.renderComparison($('out'), result, { lang: lang, currency: 'Rs.' }); }
+  $('go').onclick = function () { show(BillCompare.compareBills(read('c'), read('p'))); };
+  $('runjson').onclick = function () {
+    var r;
+    try { var j = JSON.parse($('json').value); r = BillCompare.compareBills(j.current, j.previous); }
+    catch (e) { r = BillCompare.compareBills(null, null); }
+    show(r);
+  };
+  document.querySelectorAll('[data-sample]').forEach(function (b) {
+    b.onclick = function () { var s = SAMPLES[b.dataset.sample]; fill('c', s.c); fill('p', s.p); $('go').click(); };
+  });
+  function setLang(l) {
+    lang = l; $('en').setAttribute('aria-pressed', l === 'en'); $('ur').setAttribute('aria-pressed', l === 'ur');
+    if (last) show(last);
+  }
+  $('en').onclick = function () { setLang('en'); };
+  $('ur').onclick = function () { setLang('ur'); };
+  document.querySelector('[data-sample=elec]').click();
+</script>
+</body>
+</html>

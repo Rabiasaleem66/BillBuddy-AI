@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>BillBuddy AI — Understand Your Utility Bills in Seconds</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BillBuddy AI explains electricity and gas bills in simple English and Urdu, compares them month over month, tracks due dates and gives saving tips.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="bolt" aria-hidden="true">⚡</span> BillBuddy <span class="brand-ai">AI</span></div>
+    <nav class="topnav">
+      <a href="#demo" data-i18n="navDemo">Live Demo</a>
+      <a href="#how" data-i18n="navHow">How it works</a>
+      <a href="#agents" data-i18n="navAgents">AI Agents</a>
+      <a href="https://github.com/SohaibKhaliq/BillBuddy-AI" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="langtoggle" role="group" aria-label="Language">
+      <button type="button" id="btn-en" class="langbtn active">English</button>
+      <button type="button" id="btn-ur" class="langbtn">اردو</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="eyebrow">Intelligent Utility Bill Assistant</p>
+    <h1 data-i18n="heroTitle">Understand your utility bill in seconds</h1>
+    <p class="hero-sub" data-i18n="heroSub">Upload or enter your electricity or gas bill. BillBuddy AI explains every charge in simple words, compares it with last month, reminds you about the due date and tells you how to save.</p>
+    <div class="hero-badges">
+      <span class="badge">✓ <span data-i18n="badgeTests">17/17 comparison tests pass</span></span>
+      <span class="badge">EN + اردو (RTL)</span>
+      <span class="badge" data-i18n="badgeAgents">4 AI agents</span>
+    </div>
+    <a class="cta" href="#demo" data-i18n="heroCta">Try the live demo ↓</a>
+  </div>
+</section>
+
+<main class="wrap" id="demo">
+  <section class="card">
+    <h2><span class="step">1</span> <span data-i18n="step1">Add your bills</span></h2>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="manual" data-i18n="tabManual">Samples &amp; manual entry</button>
+      <button type="button" class="tab" data-tab="json" data-i18n="tabJson">Extractor JSON</button>
+      <button type="button" class="tab" data-tab="text" data-i18n="tabText">Paste bill text</button>
+      <button type="button" class="tab" data-tab="upload" data-i18n="tabUpload">Upload bill image</button>
+    </div>
+
+    <div class="tabpane active" id="pane-manual">
+      <div class="row samples">
+        <span class="muted" data-i18n="trySample">Try a sample:</span>
+        <button type="button" class="chip" data-sample="elec" data-i18n="sampleElec">⚡ Electricity (bill went up)</button>
+        <button type="button" class="chip" data-sample="gepco" data-i18n="sampleGepco">🧾 GEPCO verified bill</button>
+        <button type="button" class="chip" data-sample="gas" data-i18n="sampleGas">🔥 Gas (bill went down)</button>
+        <button type="button" class="chip" data-sample="same" data-i18n="sampleSame">Same-bill check</button>
+      </div>
+      <div class="cols">
+        <fieldset>
+          <legend data-i18n="currentBill">Current bill</legend>
+          <label><span data-i18n="provider">Provider</span><input id="c-provider" placeholder="LESCO / GEPCO / SNGPL"></label>
+          <label><span data-i18n="amount">Amount payable (Rs.)</span><input id="c-amount" inputmode="decimal"></label>
+          <label><span data-i18n="units">Units consumed</span><input id="c-units" inputmode="decimal"></label>
+          <div class="cols2">
+            <label><span data-i18n="prevReading">Previous reading</span><input id="c-prevreading" inputmode="decimal"></label>
+            <label><span data-i18n="currReading">Current reading</span><input id="c-currreading" inputmode="decimal"></label>
+          </div>
+          <div class="cols2">
+            <label><span data-i18n="periodStart">Period start</span><input id="c-start" placeholder="DD/MM/YYYY"></label>
+            <label><span data-i18n="periodEnd">Period end</span><input id="c-end" placeholder="DD/MM/YYYY"></label>
+          </div>
+          <label><span data-i18n="dueDate">Due date</span><input id="c-due" type="date"></label>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="previousBill">Previous bill</legend>
+          <label><span data-i18n="provider">Provider</span><input id="p-provider" placeholder="LESCO / GEPCO / SNGPL"></label>
+          <label><span data-i18n="amount">Amount payable (Rs.)</span><input id="p-amount" inputmode="decimal"></label>
+          <label><span data-i18n="units">Units consumed</span><input id="p-units" inputmode="decimal"></label>
+          <div class="cols2">
+            <label><span data-i18n="prevReading">Previous reading</span><input id="p-prevreading" inputmode="decimal"></label>
+            <label><span data-i18n="currReading">Current reading</span><input id="p-currreading" inputmode="decimal"></label>
+          </div>
+          <div class="cols2">
+            <label><span data-i18n="periodStart">Period start</span><input id="p-start" placeholder="DD/MM/YYYY"></label>
+            <label><span data-i18n="periodEnd">Period end</span><input id="p-end" placeholder="DD/MM/YYYY"></label>
+          </div>
+          <label><span data-i18n="dueDate">Due date</span><input id="p-due" type="date"></label>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="tabpane" id="pane-json">
+      <p class="muted" data-i18n="jsonHelp">Paste the JSON produced by the Member 2 Bill Reading Agent (Gemini extractor). BillBuddy maps its fields automatically — different key spellings, “Rs. 12,450” formats and Urdu digits all work.</p>
+      <textarea id="json-input" rows="9" spellcheck="false"></textarea>
+      <div class="row"><button type="button" class="chip" id="json-load" data-i18n="jsonLoad">Load JSON &amp; compare</button></div>
+    </div>
+
+    <div class="tabpane" id="pane-text">
+      <p class="muted" data-i18n="textHelp">Paste the text of a bill (for example copied from a PDF or an SMS). BillBuddy extracts the amount, units, readings and due date, then fills the current-bill form.</p>
+      <textarea id="text-input" rows="8" spellcheck="false"></textarea>
+      <div class="row"><button type="button" class="chip" id="text-extract" data-i18n="textExtract">Extract from text</button></div>
+      <div id="text-extracted" class="chips"></div>
+    </div>
+
+    <div class="tabpane" id="pane-upload">
+      <p class="muted" data-i18n="uploadHelp">Choose a photo of your bill. In the full system the Member 2 Gemini agent reads the image; in this static demo your image is previewed locally and a verified sample extraction (GEPCO) is loaded so you can see the complete flow. Nothing leaves your browser.</p>
+      <div class="row">
+        <label class="chip filechip"><span data-i18n="chooseImage">Choose bill image</span><input id="bill-image" type="file" accept="image/*" hidden></label>
+        <button type="button" class="chip" id="upload-sample" data-i18n="uploadSample">Use sample bill image</button>
+      </div>
+      <img id="bill-preview" alt="Uploaded bill preview" hidden>
+      <div class="row"><button type="button" class="chip" id="upload-extract" data-i18n="uploadExtract">Read bill (sample extraction)</button></div>
+    </div>
+
+    <div class="row actions">
+      <button type="button" class="primary" id="compare" data-i18n="compare">Compare bills</button>
+      <button type="button" class="chip" id="download" data-i18n="download">Download comparison JSON</button>
+    </div>
+  </section>
+
+  <section class="card" id="results-card">
+    <h2><span class="step">2</span> <span data-i18n="step2">Comparison &amp; analysis</span></h2>
+    <div id="stat-cards" class="statgrid"></div>
+    <div id="out" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span> <span data-i18n="step3">Simple explanation, reminder &amp; saving tips</span></h2>
+    <div class="cols">
+      <div class="subcard">
+        <h3 data-i18n="explainTitle">💬 What changed, in simple words</h3>
+        <p id="explanation" class="explain"></p>
+        <h3 data-i18n="reminderTitle">⏰ Due-date reminder</h3>
+        <p id="reminder" class="explain"></p>
+      </div>
+      <div class="subcard">
+        <h3 data-i18n="tipsTitle">💡 5 saving tips for this bill</h3>
+        <ol id="tips" class="tips"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="how">
+    <h2 data-i18n="howTitle">How it works</h2>
+    <div class="flow">
+      <div class="flowstep"><strong>1.</strong> <span data-i18n="how1">Bill Reading Agent extracts provider, readings, units, charges and due date from a bill image/PDF into JSON (Gemini).</span></div>
+      <div class="flowstep"><strong>2.</strong> <span data-i18n="how2">Analysis Agent compares current vs previous bill: amount, units, cost per unit, per-day usage, slabs and warnings.</span></div>
+      <div class="flowstep"><strong>3.</strong> <span data-i18n="how3">Explanation Agent turns the numbers into simple English or Urdu and explains why the bill changed.</span></div>
+      <div class="flowstep"><strong>4.</strong> <span data-i18n="how4">Reminder &amp; Suggestion Agents track the due date and give practical saving tips.</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="agents">
+    <h2 data-i18n="agentsTitle">The 4 AI agents (team modules)</h2>
+    <div class="agentgrid">
+      <div class="agent"><h3>Member 1 — Frontend</h3><p data-i18n="agent1">Web interface: bill upload, results dashboard, English/Urdu RTL.</p></div>
+      <div class="agent"><h3>Member 2 — Bill Reading Agent</h3><p data-i18n="agent2">Gemini extractor (Streamlit) — tested on IESCO net-metering and GEPCO bills, with reading verification.</p></div>
+      <div class="agent"><h3>Member 3 — Analysis Agent</h3><p data-i18n="agent3">Zero-dependency comparison engine (billCompare.js) — 17 automated tests, Urdu digits, XSS-safe rendering.</p></div>
+      <div class="agent"><h3>Member 4 — Explanation Agent</h3><p data-i18n="agent4">Gemini explainer + saving tips, with an offline fallback so the demo works with no API key.</p></div>
+    </div>
+    <p class="muted small" data-i18n="disclaimer">AI extraction can make mistakes. Always compare extracted values with your original bill before paying.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>⚡ BillBuddy AI — Intelligent Utility Bill Assistant</span>
+    <span><a href="https://github.com/SohaibKhaliq/BillBuddy-AI" target="_blank" rel="noopener">github.com/SohaibKhaliq/BillBuddy-AI</a></span>
+  </div>
+</footer>
+
+<script src="assets/billCompare.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
